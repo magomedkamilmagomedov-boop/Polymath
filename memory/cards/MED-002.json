@@ -1,0 +1,16 @@
+{
+  "schema": "polymat-memory-card/1",
+  "id": "MED-002",
+  "title": "Аутоиммунные заболевания",
+  "g": [
+    0,
+    1
+  ],
+  "text": "Группа заболеваний, при которых иммунная система ошибочно атакует собственные клетки или ткани.",
+  "limit": "Различные заболевания имеют различные механизмы. Общая причина с синдромом Бругада здесь не установлена.",
+  "source": "https://medlineplus.gov/autoimmunediseases.html",
+  "k": "аутоиммун|иммунитет",
+  "status": "reference_with_source",
+  "origin": "P4 pilot corpus",
+  "source_revision": "feb764e29612ec966ad8fc8ede79825323437ea5"
+}
