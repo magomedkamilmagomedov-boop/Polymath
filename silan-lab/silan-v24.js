@@ -307,7 +307,7 @@ function speechUI(msg=""){
 }
 function stopSpeech(){
  speechEpoch++;speechActive=false;speechStarted=false;clearTimeout(speechWatch);speechWatch=0;
- try{window.speechSynthesis?.cancel()}catch{}speechUI();
+ try{window.speechSynthesis?.cancel()}catch{}const clip=$("greetingAudio");clip.onplaying=clip.onended=clip.onerror=null;try{clip.pause?.();clip.currentTime=0}catch{}speechUI();$("voiceTest").hidden=true;
 }
 function speakInCore(text){
  if(!text||document.hidden)return false;
@@ -315,13 +315,13 @@ function speakInCore(text){
  let voice;try{voice=s?.getVoices().find(v=>v.localService===true&&/^ru(?:[-_]|$)/i.test(v.lang||""))}catch{}
  if(!s||!U||!voice){
   const msg="Локальный русский голос недоступен. Проверь голоса iPhone и повтори.";
-  if(view==="sphere")speechUI(msg);else status(msg);return false
+  if(view==="sphere"){speechUI(msg);$("voiceTest").hidden=false}else status(msg);return false
  }
  if(view!=="sphere")openView("sphere");
  stopSpeech();stopMic();stopAudio();selectCluster(-1);
  const token=++speechEpoch,parts=String(text).match(/[\s\S]{1,220}(?:\s|$)|[\s\S]{1,220}/g)||[];
  let i=0;speechActive=true;speechUI("Подготовка речи…");
- function fail(){if(token!==speechEpoch)return;stopSpeech();speechUI("Озвучивание не запустилось или прервано. Повтори попытку.")}
+ function fail(){if(token!==speechEpoch)return;stopSpeech();speechUI("Системная речь не запустилась или прервана.");$("voiceTest").hidden=false}
  function next(){
   if(token!==speechEpoch||document.hidden||view!=="sphere")return;
   clearTimeout(speechWatch);
@@ -336,7 +336,22 @@ function speakInCore(text){
  }
  next();return speechActive;
 }
-$("coreSpeak").onclick=()=>{if(!awake||view!=="sphere")return;if(speechActive){stopSpeech();return}const intro="Я Даки, голосовой интерфейс Полимат. Я могу озвучить ответ, который ты вернёшь из Чат Джи Пи Ти. Что будем исследовать?";speakInCore(accepted||intro)};
+// Static, same-origin MP3: no dependency on iOS voice enumeration or remote TTS.
+function playGreeting(){
+ if(!awake||view!=="sphere"||document.hidden)return false;
+ stopSpeech();stopMic();stopAudio();selectCluster(-1);
+ const clip=$("greetingAudio"),token=++speechEpoch;
+ speechActive=true;speechUI("Запуск записи…");
+ function fail(){if(token!==speechEpoch)return;stopSpeech();speechUI("Запись не воспроизвелась. Проверь громкость или открой аудиофайл отдельно.");$("voiceTest").hidden=false}
+ clip.onplaying=()=>{if(token!==speechEpoch)return;clearTimeout(speechWatch);speechStarted=true;speechUI("DAKI говорит · запись");speechWatch=setTimeout(fail,6000)};
+ clip.onended=()=>{if(token!==speechEpoch)return;stopSpeech()};
+ clip.onerror=fail;speechWatch=setTimeout(fail,6000);
+ try{clip.currentTime=0;Promise.resolve(clip.play()).catch(fail)}catch{fail()}
+ return speechActive;
+}
+$("coreSpeak").onclick=()=>{if(!awake||view!=="sphere")return;if(speechActive){stopSpeech();return}if(accepted)speakInCore(accepted);else playGreeting()};
+$("voiceTest").onclick=()=>{playGreeting()};
+
 function stopMeasure(msg){measurement=null;$("measure").disabled=false;$("cancelMeasure").disabled=true;if(msg)tell("measureStatus",msg)}
 function openView(key){if(!["sphere","dialogue","research","settings"].includes(key))return;if(view!==key){drag=null;skipTap=false;importEpoch++;stopMic();stopAudio();stopSpeech();stopMeasure("Измерение остановлено при смене раздела.");cancelFrame()}view=key;syncSound();micUI($("micStatus").textContent);awake=true;app.dataset.view=key;app.classList.add("awake");tabs.hidden=false;$("panel").hidden=key==="sphere";for(const k of ["dialogue","research","settings"])$(k).hidden=k!==key;for(const b of tabs.querySelectorAll("[data-view]")){if(b.dataset.view===key)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}core.setAttribute("aria-pressed","true");core.setAttribute("aria-label","Открыть DAKI");core.disabled=key!=="sphere";tell("whisper","");if(key!=="sphere"){$("networkInfo").hidden=true;$("relationDetails").open=false;$("networkToggle").setAttribute("aria-expanded","false");}networkUI();window.scrollTo(0,0);runVisual()}
 function wake(){epoch=performance.now();openView("sphere");if(wantsAudio)void startAudio()}
