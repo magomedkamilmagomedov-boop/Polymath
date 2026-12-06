@@ -107,11 +107,11 @@ function frame(ms){raf=0;if(!visible())return;if(!last||ms-last>=30){try{paint(m
 function runVisual(){if(!ctx||!visible())return;try{resize();if(!raf){paint(performance.now());app.classList.add("rendered");raf=requestAnimationFrame(frame)}}catch{ctx=null;stopMic("Графическая ошибка · микрофон отключён.");app.classList.remove("rendered");notice.hidden=false;tell("notice","Графика недоступна. Остальные функции работают.")}}
 let audio=null,audioEpoch=0;
 
-// Local acoustic resonance. No recording, speech recognition, or destination connection.
+// Local acoustic resonance. No recording or speech recognition; only a zero-gain sink for Web Audio compatibility.
 let micSession=null,micEpoch=0,capturePending=false,micAmp=0,micBands=[0,0,0,0,0,0];
 const audioColors=["255,179,78","255,102,139","199,130,255","119,185,255","67,249,227","221,255,130"];
-function micUI(msg){const active=!!micSession?.analyser;$("mic").setAttribute("aria-pressed",String(active));$("mic").disabled=view!=="sphere"||!ctx||(!micSession&&capturePending);$("mic").textContent=active?"◉ Голос · активен":micSession?"Отменить запрос":"◉ Голосовой резонанс";$("micStatus").hidden=!msg;$("micStatus").textContent=msg||""}
-function releaseMic(s){if(!s)return;try{s.source?.disconnect()}catch{}for(const t of s.stream?.getTracks()||[]){try{t.stop()}catch{}}try{Promise.resolve(s.context?.close()).catch(()=>{})}catch{}}
+function micUI(msg){const active=!!micSession?.analyser;$("mic").setAttribute("aria-pressed",String(active));$("mic").setAttribute("aria-label",active?"Отключить реакцию на голос":micSession?"Отменить запрос микрофона":"Включить реакцию на голос");$("mic").disabled=view!=="sphere"||!ctx||(!micSession&&capturePending);$("mic").textContent=active?"◉ Голос · активен":micSession?"Отменить запрос":"◉ Голосовой резонанс";$("micStatus").hidden=!msg;$("micStatus").textContent=msg||""}
+function releaseMic(s){if(!s)return;try{s.source?.disconnect();s.analyser?.disconnect();s.mute?.disconnect()}catch{}for(const t of s.stream?.getTracks()||[]){try{t.stop()}catch{}}try{Promise.resolve(s.context?.close()).catch(()=>{})}catch{}}
 function stopMic(msg=""){micEpoch++;const s=micSession;micSession=null;releaseMic(s);micAmp=0;micBands.fill(0);micUI(msg);syncSound()}
 async function startMic(){
  if(!awake||view!=="sphere"||document.hidden||!ctx||micSession||capturePending)return;
@@ -119,15 +119,15 @@ async function startMic(){
  if(!navigator.mediaDevices?.getUserMedia||!AC){micUI("Микрофон недоступен. Проверь разрешения Safari.");return}
  stopAudio();const token=++micEpoch;let s=null;capturePending=true;
  try{
-  const c=new AC();s={context:c,stream:null,source:null,analyser:null};micSession=s;micUI("Разреши микрофон для локальной реакции на звук.");syncSound();
+  const c=new AC();s={context:c,stream:null,source:null,analyser:null,mute:null};micSession=s;micUI("Разреши микрофон для локальной реакции на звук.");syncSound();
   const resumed=Promise.resolve(c.resume()).then(()=>true,()=>false);
   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false},video:false});
   if(token!==micEpoch||micSession!==s||document.hidden||view!=="sphere"){for(const t of stream.getTracks())t.stop();if(micSession===s)stopMic();return}
   s.stream=stream;
-  if(!await resumed||c.state!=="running")throw Error("audio context");
+  let resumeTimer;const running=await Promise.race([resumed,new Promise(resolve=>{resumeTimer=setTimeout(()=>resolve(false),2500)})]);clearTimeout(resumeTimer);if(!running||c.state!=="running")throw Error("audio context");
   if(token!==micEpoch||micSession!==s)return;
   const analyser=c.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.65;
-  s.source=c.createMediaStreamSource(stream);s.source.connect(analyser);s.analyser=analyser;s.wave=new Float32Array(analyser.fftSize);s.freq=new Uint8Array(analyser.frequencyBinCount);s.floor=.004;
+  s.source=c.createMediaStreamSource(stream);s.mute=c.createGain();s.mute.gain.value=0;s.source.connect(analyser);analyser.connect(s.mute);s.mute.connect(c.destination);s.analyser=analyser;s.wave=new Float32Array(analyser.fftSize);s.freq=new Uint8Array(analyser.frequencyBinCount);s.floor=.004;
   for(const t of stream.getTracks())if(t.addEventListener)t.addEventListener("ended",()=>{if(micSession===s)stopMic("Микрофон отключён системой.")},{once:true});
   if(stream.getAudioTracks&&stream.getAudioTracks().every(t=>t.readyState==="ended"))throw Error("track ended");
   micUI("Говори · свет реагирует на звук. Без записи.");
@@ -142,7 +142,7 @@ function sampleMic(dt){const s=micSession;if(!s?.analyser)return;try{
  if(!Number.isFinite(rms))throw Error("audio samples");
  if(rms<s.floor*1.6)s.floor=Math.max(.001,Math.min(.025,s.floor+(rms-s.floor)*.025));
  const target=Math.min(1,Math.sqrt(Math.max(0,rms-s.floor))*3.8),smooth=1-Math.exp(-dt/(target>micAmp?.075:.28));micAmp+=(target-micAmp)*smooth;
- const hz=s.context.sampleRate/a.fftSize,bounds=[60,180,360,720,1440,2880,6500];
+ const hz=s.context.sampleRate/a.fftSize,bounds=[80,250,500,1000,2000,4000,8000];if(!Number.isFinite(hz)||hz<=0)throw Error("sample rate");
  for(let g=0;g<6;g++){let power=0,n=0;for(let i=Math.max(1,Math.floor(bounds[g]/hz));i<Math.min(s.freq.length,Math.ceil(bounds[g+1]/hz));i++){power+=s.freq[i]/255;n++}const v=Math.min(1,(n?power/n:0)*1.6)*micAmp;micBands[g]+=(v-micBands[g])*smooth}
  }catch{stopMic("Анализ звука остановлен. Попробуй снова.")}}
 
