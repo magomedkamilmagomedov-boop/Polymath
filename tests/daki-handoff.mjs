@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const html=fs.readFileSync(new URL('../silan.html',import.meta.url),'utf8');
 const js=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)][0][1];
 new Function(js);
-const defs=js.split('\n').filter(l=>/^(const DAKI_PROFILE=|function (hybridMode|setDakiRoute|validDakiChat|routeToChatGPT|shortcutURL|prepareHandoff)\(|async function deliverAnswer\(|\$\("quickImport"\).onclick=|\$\("importAnswer"\).onclick=)/.test(l)).join('\n');
+const defs=js.split('\n').filter(l=>/^(const DAKI_PROFILE=|function (hybridMode|setDakiRoute|validDakiChat|routeToChatGPT|shortcutURL|prepareHandoff|acceptableShortcutAnswer)\(|async function deliverAnswer\(|\$\("quickImport"\).onclick=|\$\("importAnswer"\).onclick=)/.test(l)).join('\n');
 const setup=`const els=new Map(),$=id=>{if(!els.has(id))els.set(id,{value:"",disabled:true,textContent:"",open:false});return els.get(id)};
 const knowledge={epoch:1,active:[{card:{id:"test",title:"Test",text:"Public fact",limit:"Unknown",status:"draft",source:"test"}}],links:[]};
 let shortcutPending="",calls=[],bridge={url:"https://example.test"},localAI={state:"ready"};
