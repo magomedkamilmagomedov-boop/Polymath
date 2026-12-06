@@ -1,0 +1,15 @@
+{
+  "schema": "polymat-memory-card/1",
+  "id": "MED-001",
+  "title": "Синдром Бругада",
+  "g": [
+    0
+  ],
+  "text": "Нарушение электрической активности сердца, связанное с повышенным риском опасных желудочковых аритмий.",
+  "limit": "Справочная информация, не диагноз. Генетическая причина установлена не во всех случаях.",
+  "source": "https://medlineplus.gov/genetics/condition/brugada-syndrome/",
+  "k": "бругада",
+  "status": "reference_with_source",
+  "origin": "P4 pilot corpus",
+  "source_revision": "feb764e29612ec966ad8fc8ede79825323437ea5"
+}

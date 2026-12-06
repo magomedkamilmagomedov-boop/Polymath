@@ -1,0 +1,118 @@
+{
+  "schema": "polymat-memory-index/1",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "scope": "public pilot, no personal data",
+  "source_revision": "feb764e29612ec966ad8fc8ede79825323437ea5",
+  "records": [
+    {
+      "id": "MED-001",
+      "title": "Синдром Бругада",
+      "groups": [
+        0
+      ],
+      "terms": [
+        "синдром бругада",
+        "бругада",
+        "аритми",
+        "кардиолог",
+        "сердечн",
+        "медицин"
+      ],
+      "status": "reference_with_source",
+      "path": "cards/MED-001.json"
+    },
+    {
+      "id": "BIO-001",
+      "title": "SCN5A",
+      "groups": [
+        1,
+        0
+      ],
+      "terms": [
+        "scn5a",
+        "натриев",
+        "генетик",
+        "ген",
+        "мутаци",
+        "ионн канал"
+      ],
+      "status": "reference_with_source",
+      "path": "cards/BIO-001.json"
+    },
+    {
+      "id": "MED-002",
+      "title": "Аутоиммунные заболевания",
+      "groups": [
+        0,
+        1
+      ],
+      "terms": [
+        "аутоиммун",
+        "иммунитет",
+        "иммунн систем",
+        "аутоиммунные заболевания"
+      ],
+      "status": "reference_with_source",
+      "path": "cards/MED-002.json"
+    },
+    {
+      "id": "TEC-001",
+      "title": "Управление рисками ИИ",
+      "groups": [
+        4,
+        10
+      ],
+      "terms": [
+        "nist",
+        "ai rmf",
+        "риск ии",
+        "риски ии",
+        "управление рисками",
+        "безопасность ии"
+      ],
+      "status": "reference_with_source",
+      "path": "cards/TEC-001.json"
+    },
+    {
+      "id": "RES-001",
+      "title": "Комплементарность человека и ИИ",
+      "groups": [
+        8,
+        10,
+        11
+      ],
+      "terms": [
+        "комплементар",
+        "синерги",
+        "симбиоз",
+        "полимат",
+        "человек и ии",
+        "совместное мышление"
+      ],
+      "status": "untested_hypothesis",
+      "path": "cards/RES-001.json"
+    }
+  ],
+  "links": [
+    {
+      "a": "BIO-001",
+      "b": "MED-001",
+      "kind": "Подтверждённая связь",
+      "source": "https://medlineplus.gov/genetics/condition/brugada-syndrome/"
+    },
+    {
+      "a": "TEC-001",
+      "b": "RES-001",
+      "kind": "Методологическая связь",
+      "source": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "rules": {
+    "max_records": 5,
+    "default_records": 3,
+    "dependency_depth": 1,
+    "unknown": "no match",
+    "status": "do not infer truth from relevance"
+  }
+}

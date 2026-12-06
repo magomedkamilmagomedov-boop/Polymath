@@ -1,0 +1,16 @@
+{
+  "schema": "polymat-memory-card/1",
+  "id": "BIO-001",
+  "title": "SCN5A",
+  "g": [
+    1,
+    0
+  ],
+  "text": "Ген кодирует компонент сердечного натриевого канала. Некоторые патогенные варианты нарушают натриевый ток и связаны с синдромом Бругада.",
+  "limit": "Не всякий вариант SCN5A патогенен; отсутствие варианта не исключает синдром.",
+  "source": "https://medlineplus.gov/genetics/gene/scn5a/",
+  "k": "scn5a|натриев",
+  "status": "reference_with_source",
+  "origin": "P4 pilot corpus",
+  "source_revision": "feb764e29612ec966ad8fc8ede79825323437ea5"
+}
