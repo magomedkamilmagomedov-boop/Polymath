@@ -306,10 +306,10 @@ function speechUI(msg=""){
  $("coreSpeechStatus").hidden=!msg;tell("coreSpeechStatus",msg);
 }
 function stopSpeech(){
- speechEpoch++;speechActive=false;speechStarted=false;clearTimeout(speechWatch);speechWatch=0;
+ stopNeuralVoice();speechEpoch++;speechActive=false;speechStarted=false;clearTimeout(speechWatch);speechWatch=0;
  try{window.speechSynthesis?.cancel()}catch{}const clip=$("greetingAudio");clip.onplaying=clip.onended=clip.onerror=null;try{clip.pause?.();clip.currentTime=0}catch{}speechUI();$("voiceTest").hidden=true;
 }
-function speakInCore(text){
+function speakSystemInCore(text){
  if(!text||document.hidden)return false;
  const s=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
  let voice;try{voice=s?.getVoices().find(v=>v.localService===true&&/^ru(?:[-_]|$)/i.test(v.lang||""))}catch{}
@@ -349,7 +349,80 @@ function playGreeting(){
  try{clip.currentTime=0;Promise.resolve(clip.play()).catch(fail)}catch{fail()}
  return speechActive;
 }
-$("coreSpeak").onclick=()=>{if(!awake||view!=="sphere")return;if(speechActive){stopSpeech();return}if(accepted)speakInCore(accepted);else playGreeting()};
+// Reuse the pinned Piper engine already present in the original SILAN.
+const DAKI_VOICE_PROFILES=Object.freeze({
+ jarvis:Object.freeze({rate:.83,bass:2.5,presence:1,compression:2}),
+ dmitri:Object.freeze({rate:1,bass:0,presence:0,compression:1})
+});
+const VOICE_PROFILE_KEY="polymat.preview.silan.voice.profile.v1";
+let voiceProfile="jarvis",neuralVoice=null;
+try{const saved=localStorage.getItem(VOICE_PROFILE_KEY);if(["jarvis","dmitri","system"].includes(saved))voiceProfile=saved}catch{}
+$("dakiVoiceProfile").value=voiceProfile;
+$("dakiVoiceProfile").onchange=()=>{const v=$("dakiVoiceProfile").value;if(!["jarvis","dmitri","system"].includes(v))return;stopSpeech();voiceProfile=v;try{localStorage.setItem(VOICE_PROFILE_KEY,v)}catch{}};
+function stopNeuralVoice(){
+ const n=neuralVoice;neuralVoice=null;if(!n)return;
+ try{n.worker?.terminate()}catch{}
+ try{if(n.source){n.source.onended=null;n.source.stop();n.source.disconnect()}}catch{}
+ for(const node of n.fx||[]){try{node.disconnect()}catch{}}
+ try{Promise.resolve(n.context?.close()).catch(()=>{})}catch{}
+}
+function speakNeuralInCore(text){
+ if(!text||document.hidden)return false;
+ if(view!=="sphere")openView("sphere");
+ stopSpeech();stopMic();stopAudio();selectCluster(-1);
+ const AC=window.AudioContext||window.webkitAudioContext,W=window.Worker;
+ if(!AC||!W){speechUI("Нейросетевой голос недоступен в этом браузере.");return false}
+ const profile=DAKI_VOICE_PROFILES[voiceProfile]||DAKI_VOICE_PROFILES.jarvis,token=++speechEpoch;
+ const parts=String(text).match(/[\s\S]{1,220}(?:\s|$)|[\s\S]{1,220}/g)||[];
+ let i=0;
+ const n={context:null,worker:null,source:null,fx:[]};neuralVoice=n;speechActive=true;
+ speechUI("JARVIS · подготовка модели (первая загрузка ~63 МБ и компоненты)");
+ function valid(){return neuralVoice===n&&token===speechEpoch&&!document.hidden&&view==="sphere"}
+ function fail(msg){if(!valid())return;stopSpeech();speechUI("Голос не запустился: "+String(msg).slice(0,150)+". Резерв можно выбрать в настройках.")}
+ function next(){
+  if(!valid())return;
+  clearTimeout(speechWatch);speechStarted=false;
+  if(i>=parts.length){stopSpeech();return}
+  const id=i+1;speechUI("Нейросетевой синтез · "+id+"/"+parts.length);
+  speechWatch=setTimeout(()=>fail("истёк лимит загрузки или синтеза"),300000);
+  try{n.worker.postMessage({type:"speak",id,text:parts[i]})}catch(e){fail(e.message)}
+ }
+ try{
+  n.context=new AC();
+  // Resume directly within the original button gesture.
+  const resume=Promise.resolve(n.context.resume());
+  n.worker=new W("../neural-voice-p404.js?v=40.4");
+  n.worker.onerror=e=>fail(e.message||"ошибка Worker");
+  n.worker.onmessage=({data:d})=>{
+   if(!valid()||!d)return;
+   if(d.type==="stage"){speechUI(String(d.text||"Подготовка голоса").slice(0,160));return}
+   if(d.id!==i+1)return;
+   if(d.type==="error"){fail(d.stage+" · "+d.message);return}
+   if(d.type!=="audio"||!(d.pcm instanceof Float32Array)||!d.pcm.length||!Number.isFinite(d.rate)||d.rate<8000||d.rate>48000||d.pcm.length>d.rate*120){fail("некорректный аудиобуфер");return}
+   clearTimeout(speechWatch);
+   try{
+    const c=n.context;if(c.state!=="running")throw Error("аудиоконтекст приостановлен");
+    const buffer=c.createBuffer(1,d.pcm.length,d.rate);buffer.copyToChannel(d.pcm,0);
+    const source=c.createBufferSource();source.buffer=buffer;source.playbackRate.value=profile.rate;
+    if(profile===DAKI_VOICE_PROFILES.jarvis){
+     const low=c.createBiquadFilter(),high=c.createBiquadFilter(),comp=c.createDynamicsCompressor();
+     low.type="lowshelf";low.frequency.value=180;low.gain.value=profile.bass;high.type="peaking";high.frequency.value=2300;high.Q.value=.8;high.gain.value=profile.presence;
+     comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=profile.compression;comp.attack.value=.015;comp.release.value=.22;
+     source.connect(low);low.connect(high);high.connect(comp);comp.connect(c.destination);n.fx=[low,high,comp]
+    }else source.connect(c.destination);
+    n.source=source;
+    source.onended=()=>{if(!valid()||n.source!==source)return;n.source=null;try{source.disconnect()}catch{}for(const node of n.fx){try{node.disconnect()}catch{}}n.fx=[];i++;next()};
+    source.start();speechStarted=true;speechUI("DAKI говорит · "+(voiceProfile==="jarvis"?"JARVIS":"Dmitri"));
+    speechWatch=setTimeout(()=>fail("воспроизведение не завершилось"),Math.ceil(buffer.duration*1000/profile.rate)+6000)
+   }catch(e){fail(e.message)}
+  };
+  speechWatch=setTimeout(()=>fail("аудиоконтекст не запустился"),10000);
+  resume.then(()=>{if(!valid())return;if(n.context.state!=="running"){fail("аудиоконтекст недоступен");return}next()},e=>fail(e.message))
+ }catch(e){fail(e.message)}
+ return speechActive;
+}
+function speakInCore(text){return voiceProfile==="system"?speakSystemInCore(text):speakNeuralInCore(text)}
+$("coreSpeak").onclick=()=>{if(!awake||view!=="sphere")return;if(speechActive){stopSpeech();return}const intro="Я Даки. Голосовой интерфейс Полимат. Что будем исследовать?";speakInCore(accepted||intro)};
 $("voiceTest").onclick=()=>{playGreeting()};
 
 function stopMeasure(msg){measurement=null;$("measure").disabled=false;$("cancelMeasure").disabled=true;if(msg)tell("measureStatus",msg)}
