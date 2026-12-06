@@ -1,0 +1,16 @@
+{
+  "schema": "polymat-memory-card/1",
+  "id": "TEC-001",
+  "title": "Управление рисками ИИ",
+  "g": [
+    4,
+    10
+  ],
+  "text": "NIST AI RMF рассматривает надёжность, безопасность, прозрачность и управление рисками при разработке и применении ИИ.",
+  "limit": "Наличие стандарта не подтверждает эффективность конкретной реализации POLYMAT.",
+  "source": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "k": "риск|безопасност|nist|ии",
+  "status": "reference_with_source",
+  "origin": "P4 pilot corpus",
+  "source_revision": "feb764e29612ec966ad8fc8ede79825323437ea5"
+}
