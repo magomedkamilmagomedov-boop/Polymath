@@ -1,0 +1,19 @@
+{
+  "id": "./silan.html",
+  "name": "POLYMAT · SILAN",
+  "short_name": "SILAN",
+  "lang": "ru",
+  "start_url": "./silan.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030812",
+  "theme_color": "#030812",
+  "icons": [
+    {
+      "src": "./silan-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
