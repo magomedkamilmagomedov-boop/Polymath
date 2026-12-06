@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>POLYMAT · DAKI Supertonic 002</title><style>
+*{box-sizing:border-box}body{background:#07131f;color:#e5f4fa;margin:0;font:16px system-ui}main{max-width:680px;margin:auto;padding:20px}h1{font-size:26px;margin:6px 0}p,small{color:#b4cad5;line-height:1.55}section{border:1px solid #315364;background:#102433;border-radius:16px;padding:16px;margin:14px 0}label{display:block;margin:12px 0}button,select,textarea,a.action{font:inherit;color:inherit;background:#173747;border:1px solid #4d7882;border-radius:10px;padding:12px;min-height:44px}button:disabled{opacity:.5}button{cursor:pointer}select,textarea{width:100%}textarea{min-height:120px}a{color:#8eebdf}a.action{display:inline-block;text-decoration:none}audio{width:100%}output{display:block;white-space:pre-wrap;color:#8eebdf;line-height:1.5;margin:12px 0}.row{display:flex;flex-wrap:wrap;gap:8px}.tag{color:#8eebdf;letter-spacing:2px;font-size:12px}</style></head>
+<body><main><div class="tag">POLYMAT ∞ / SILAN / DAKI</div><h1>Supertonic 3 · голосовой тест 002</h1><p>Экспериментальный локальный синтез. SILAN не изменён. Не голос ChatGPT и не клон актёра.</p>
+<section><h2>Русские голоса M1–M5</h2><p>Первый запуск загружает несколько сотен МБ весов из архива Hugging Face и ONNX Runtime из CDN. Используй Wi-Fi. Вычисления производятся в браузере; платных API нет. На iPhone возможен недостаток памяти. Никаких загрузок до нажатия «Создать голос».</p>
+<label>Фраза <select id="phrase"><option value="0">Приветствие и интонация</option><option value="1">Научное рассуждение</option><option value="2">Числа, ударения и вопрос</option></select></label><textarea id="text" readonly></textarea>
+<label>Голос <select id="voice"><option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option></select></label>
+<label>Количество шагов синтеза <select id="steps"><option value="4">4 · экономный</option><option value="8" selected>8 · стандарт</option><option value="12">12 · повышенный</option></select></label>
+<label>Темп <select id="speed"><option value=".9">0,90 · спокойный</option><option value="1" selected>1,00 · обычный</option><option value="1.1">1,10 · быстрее</option></select></label>
+<div class="row"><button id="go">Создать голос</button><button id="stop" disabled>Остановить / освободить память</button></div><output id="status" role="status" aria-live="polite">Готов к запуску.</output>
+<audio id="audio" controls hidden></audio><p id="metrics"></p><a id="download" hidden>Сохранить WAV</a></section>
+<section><h2>Сравнение</h2><p>Оцени естественность, ударения, тембр и паузы после прослушивания. Экспортируй WAV и сравни с теми же фразами в лаборатории 001.</p><a class="action" href="./daki-voice-lab-001.html">Piper, JARVIS, Silero · лаборатория 001</a> <a class="action" href="./silan.html">Вернуться к SILAN</a></section>
+<p><small>Код Supertonic: MIT, веса: OpenRAIL-M. <a href="https://huggingface.co/supertone-oss-archive/supertonic-3" rel="noopener noreferrer" target="_blank">Модель и лицензия</a>. Проект архивирован, поддержки нет. Успешный синтез на iPhone пока не подтверждён.</small></p></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const texts=["Камил, я Даки. Я готова к работе. С чего начнём: с новой идеи или с проверки прежней гипотезы?","В системе Полимат мы различаем факты, гипотезы и интерпретации. Прежде чем сделать вывод, проверим источники и рассмотрим альтернативные объяснения.","Сегодня мы сравним три голосовых движка. Результат зависит от качества речи, задержки и устойчивости. Что важнее для тебя: естественность или скорость?"];
+let worker=null,seq=0,timer=null,url=null;
+function refresh(){$("text").value=texts[+$("phrase").value]}refresh();$("phrase").onchange=refresh;
+function busy(v){for(const id of ["go","phrase","voice","steps","speed"])$(id).disabled=v;$("stop").disabled=!v&&!worker}
+function release(message){seq++;clearTimeout(timer);if(worker){worker.terminate();worker=null}$("audio").pause();busy(false);$("status").textContent=message}
+$("stop").onclick=()=>release("Остановлено. Память движка освобождается.");
+function wav(pcm,rate){const a=new ArrayBuffer(44+pcm.length*2),v=new DataView(a);const s=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};s(0,"RIFF");v.setUint32(4,a.byteLength-8,true);s(8,"WAVE");s(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,"data");v.setUint32(40,pcm.length*2,true);for(let i=0;i<pcm.length;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+2*i,x<0?x*32768:x*32767,true)}return new Blob([a],{type:"audio/wav"})}
+$("go").onclick=()=>{
+ if(!window.Worker||!window.WebAssembly){$("status").textContent="Браузер не поддерживает Worker или WASM.";return}
+ const id=++seq,preset=$("voice").value,phrase=$("phrase").value,steps=+$("steps").value,speed=+$("speed").value;
+ $("audio").pause();$("audio").hidden=true;$("download").hidden=true;$("metrics").textContent="";busy(true);$("status").textContent="Запускаю локальный движок…";
+ const fail=m=>{if(id===seq)release("Ошибка: "+m+". Попробуй короткую фразу или лабораторию 001. При перезагрузке вкладки возможен недостаток памяти.")};
+ try{if(!worker)worker=new Worker("./daki-supertonic-worker-002.js?v=002");worker.onerror=e=>fail(e.message||"Worker");worker.onmessage=e=>{const d=e.data;if(id!==seq||d.id!==id)return;if(d.type==="stage"){$("status").textContent=d.text;return}if(d.type==="error"){fail(d.message);return}
+ if(d.type!=="audio"||!(d.pcm instanceof Float32Array)||!d.pcm.length||!Number.isFinite(d.rate)||d.rate<8000||d.rate>48000||d.pcm.length>d.rate*60){fail("Некорректный звук");return}
+ clearTimeout(timer);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(wav(d.pcm,d.rate));$("audio").src=url;$("audio").hidden=false;$("download").href=url;$("download").download="DAKI_Supertonic_"+preset+"_phrase"+(Number(phrase)+1)+"_steps"+steps+".wav";$("download").hidden=false;$("metrics").textContent=preset+" · "+steps+" шагов · "+speed+"× · "+(d.cold?"холодный":"повторный")+" запуск; загрузка/инициализация "+(d.initMs/1000).toFixed(1)+" с; синтез "+(d.synthMs/1000).toFixed(1)+" с; всего "+(d.totalMs/1000).toFixed(1)+" с";$("status").textContent="Аудио готово. Нажми Play.";busy(false);
+ };timer=setTimeout(()=>fail("Превышен лимит 300 секунд"),300000);worker.postMessage({type:"speak",id,text:$("text").value,preset,steps,speed})}catch(e){fail(e.message)}
+};
+window.addEventListener("pagehide",()=>{release("Сеанс завершён.");if(url)URL.revokeObjectURL(url)});
+</script></body></html>
