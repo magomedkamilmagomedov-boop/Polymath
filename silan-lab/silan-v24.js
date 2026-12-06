@@ -354,7 +354,7 @@ const DAKI_VOICE_PROFILES=Object.freeze({
  jarvis:Object.freeze({rate:.83,bass:2.5,presence:1,compression:2}),
  dmitri:Object.freeze({rate:1,bass:0,presence:0,compression:1})
 });
-const VOICE_PROFILE_KEY="polymat.daki.voice.profile.v1";
+const VOICE_PROFILE_KEY="polymat.preview.silan.voice.profile.v1";
 let voiceProfile="jarvis",neuralVoice=null;
 try{const saved=localStorage.getItem(VOICE_PROFILE_KEY);if(["jarvis","dmitri","system"].includes(saved))voiceProfile=saved}catch{}
 $("dakiVoiceProfile").value=voiceProfile;
