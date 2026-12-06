@@ -46,3 +46,4 @@
 /* Voice action on the existing sphere; no new application version. */
 #coreSpeak{border:1px solid #36556688;background:#09182888;min-height:44px}#coreSpeak[aria-pressed=true]{color:#a6fff0;border-color:#61f3d9}#coreSpeechStatus{text-align:center;font-size:12px} .quietTools{gap:6px;flex-wrap:wrap}.quietTools button{padding:8px 10px}
 #voiceTest{font-size:12px;min-height:44px;margin:auto;background:#09182888}
+#dakiVoiceProfile{width:100%}
