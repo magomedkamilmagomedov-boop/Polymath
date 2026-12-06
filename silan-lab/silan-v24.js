@@ -218,7 +218,7 @@ function drawVitruvian(R,origin,a,v){
 }
 
 function drawAvatar(R,origin,dt){
- const active=avatarMode!=="off"&&!!micSession?.analyser&&view==="sphere"&&focusCluster<0;
+ const active=avatarMode!=="off"&&(!!micSession?.analyser||speechStarted)&&view==="sphere"&&focusCluster<0;
  const target=active?1:0;avatarLevel+=(target-avatarLevel)*(reduced?1:1-Math.exp(-dt/(active?.65:.42)));
  if(avatarLevel<.008){avatarLevel=0;return}
  if(avatarMode==='off')return;
@@ -256,14 +256,14 @@ let audio=null,audioEpoch=0;
 // Local acoustic resonance. No recording or speech recognition; only a zero-gain sink for Web Audio compatibility.
 let micSession=null,micEpoch=0,capturePending=false,micAmp=0,micBands=[0,0,0,0,0,0];
 const audioColors=["255,179,78","255,102,139","199,130,255","119,185,255","67,249,227","221,255,130"];
-function micUI(msg){const active=!!micSession?.analyser;$("mic").setAttribute("aria-pressed",String(active));$("mic").setAttribute("aria-label",active?"Отключить реакцию на голос":micSession?"Отменить запрос микрофона":"Включить реакцию на голос");$("mic").disabled=view!=="sphere"||!ctx||(!micSession&&capturePending);$("micLabel").textContent=active?"Слушаю":micSession?"Отмена":"Голос";$("micStatus").hidden=!msg;$("micStatus").textContent=msg||""}
+function micUI(msg){const active=!!micSession?.analyser;$("mic").setAttribute("aria-pressed",String(active));$("mic").setAttribute("aria-label",active?"Отключить реакцию на голос":micSession?"Отменить запрос микрофона":"Включить реакцию на голос");$("mic").disabled=view!=="sphere"||!ctx||(!micSession&&capturePending);$("micLabel").textContent=active?"Слушаю":micSession?"Отмена":"Резонанс";$("micStatus").hidden=!msg;$("micStatus").textContent=msg||""}
 function releaseMic(s){if(!s)return;try{s.source?.disconnect();s.analyser?.disconnect();s.mute?.disconnect()}catch{}for(const t of s.stream?.getTracks()||[]){try{t.stop()}catch{}}try{Promise.resolve(s.context?.close()).catch(()=>{})}catch{}}
 function stopMic(msg=""){micEpoch++;const s=micSession;micSession=null;releaseMic(s);micAmp=0;micBands.fill(0);micUI(msg);syncSound()}
 async function startMic(){
  if(!awake||view!=="sphere"||document.hidden||!ctx||micSession||capturePending)return;
  const AC=window.AudioContext||window.webkitAudioContext;
  if(!navigator.mediaDevices?.getUserMedia||!AC){micUI("Микрофон недоступен. Проверь разрешения Safari.");return}
- stopAudio();const token=++micEpoch;let s=null;capturePending=true;
+ stopSpeech();stopAudio();const token=++micEpoch;let s=null;capturePending=true;
  try{
   const c=new AC();s={context:c,stream:null,source:null,analyser:null,mute:null};micSession=s;micUI("Разреши микрофон для локальной реакции на звук.");syncSound();
   const resumed=Promise.resolve(c.resume()).then(()=>true,()=>false);
@@ -296,10 +296,47 @@ function closeAudio(session){if(!session)return;clearInterval(session.timer);try
 function stopAudio(){audioEpoch++;const old=audio;audio=null;closeAudio(old);syncSound()}
 function heartbeat(s,when,freq,end,vol,duration,type="sine"){const o=s.context.createOscillator(),g=s.context.createGain();o.type=type;o.frequency.setValueAtTime(freq,when);o.frequency.exponentialRampToValueAtTime(end,when+duration);g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(vol,when+.018);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(s.gain);s.nodes.add(o);o.onended=()=>{s.nodes.delete(o);try{o.disconnect();g.disconnect()}catch{}};o.start(when);o.stop(when+duration+.01)}
 function schedule(s){if(audio!==s||!awake||!wantsAudio||view!=="sphere"||document.hidden||s.context.state!=="running")return;const now=s.context.currentTime;if(s.next<now+.015)s.next=now+.04;for(let i=0;i<2&&s.next<now+.18;i++,s.next+=period){heartbeat(s,s.next,146,86,.48,.19,"triangle");heartbeat(s,s.next,280,155,.12,.09);heartbeat(s,s.next+.175,184,102,.32,.15,"triangle");heartbeat(s,s.next+.175,330,180,.08,.07)}}
-async function startAudio(){if(!awake||!wantsAudio||document.hidden||view!=="sphere"||audio||micSession||capturePending)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC){wantsAudio=false;syncSound();tell("notice","Звук недоступен в этом браузере.");notice.hidden=false;return}const token=++audioEpoch;let s=null,c=null;try{c=new AC();const g=c.createGain();s={context:c,gain:g,nodes:new Set(),timer:0,next:0};audio=s;g.gain.value=.58;g.connect(c.destination);let resumeTimer;const resumed=await Promise.race([Promise.resolve(c.resume()).then(()=>true,()=>false),new Promise(resolve=>{resumeTimer=setTimeout(()=>resolve(false),2500)})]);clearTimeout(resumeTimer);if(token!==audioEpoch||audio!==s)return;if(!resumed)throw Error("resume");if(c.state!=="running")throw Error("audio");for(const [f,v] of [[73.416,.027],[110,.012],[146.832,.008],[220,.003]]){const o=c.createOscillator(),gg=c.createGain();o.type="sine";o.frequency.value=f;gg.gain.value=v;o.connect(gg);gg.connect(g);s.nodes.add(o);o.start()}if($("notice").textContent.startsWith("Звук")){notice.hidden=true;tell("notice","")}epoch=performance.now()+60;s.next=c.currentTime+.06;schedule(s);s.timer=setInterval(()=>{try{schedule(s)}catch{if(audio===s){stopAudio();wantsAudio=false;syncSound()}}},80);syncSound()}catch{if(audio===s){stopAudio();wantsAudio=false;syncSound();tell("notice","Звук не запустился. Нажми «Пульс» ещё раз.");notice.hidden=false}else if(c&&!s){try{Promise.resolve(c.close()).catch(()=>{})}catch{}}}}
+async function startAudio(){if(!awake||!wantsAudio||document.hidden||view!=="sphere"||audio||micSession||capturePending||speechActive)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC){wantsAudio=false;syncSound();tell("notice","Звук недоступен в этом браузере.");notice.hidden=false;return}const token=++audioEpoch;let s=null,c=null;try{c=new AC();const g=c.createGain();s={context:c,gain:g,nodes:new Set(),timer:0,next:0};audio=s;g.gain.value=.58;g.connect(c.destination);let resumeTimer;const resumed=await Promise.race([Promise.resolve(c.resume()).then(()=>true,()=>false),new Promise(resolve=>{resumeTimer=setTimeout(()=>resolve(false),2500)})]);clearTimeout(resumeTimer);if(token!==audioEpoch||audio!==s)return;if(!resumed)throw Error("resume");if(c.state!=="running")throw Error("audio");for(const [f,v] of [[73.416,.027],[110,.012],[146.832,.008],[220,.003]]){const o=c.createOscillator(),gg=c.createGain();o.type="sine";o.frequency.value=f;gg.gain.value=v;o.connect(gg);gg.connect(g);s.nodes.add(o);o.start()}if($("notice").textContent.startsWith("Звук")){notice.hidden=true;tell("notice","")}epoch=performance.now()+60;s.next=c.currentTime+.06;schedule(s);s.timer=setInterval(()=>{try{schedule(s)}catch{if(audio===s){stopAudio();wantsAudio=false;syncSound()}}},80);syncSound()}catch{if(audio===s){stopAudio();wantsAudio=false;syncSound();tell("notice","Звук не запустился. Нажми «Пульс» ещё раз.");notice.hidden=false}else if(c&&!s){try{Promise.resolve(c.close()).catch(()=>{})}catch{}}}}
 function syncSound(){const playing=!!audio&&audio.context.state==="running";sound.disabled=view!=="sphere"||capturePending;sound.setAttribute("aria-pressed",String(playing));sound.setAttribute("aria-label",playing?"Выключить сердцебиение":micSession?"Остановить микрофон и включить сердцебиение":"Включить сердцебиение")}
-let speechEpoch=0;
-function stopSpeech(){speechEpoch++;try{window.speechSynthesis?.cancel()}catch{}}
+let speechEpoch=0,speechActive=false,speechStarted=false,speechWatch=0;
+function speechUI(msg=""){
+ $("coreSpeak").setAttribute("aria-pressed",String(speechActive));
+ $("coreSpeakLabel").textContent=speechActive?"Стоп":"DAKI";
+ $("coreSpeak").setAttribute("aria-label",speechActive?"Остановить речь DAKI":"Озвучить DAKI");
+ $("coreSpeechStatus").hidden=!msg;tell("coreSpeechStatus",msg);
+}
+function stopSpeech(){
+ speechEpoch++;speechActive=false;speechStarted=false;clearTimeout(speechWatch);speechWatch=0;
+ try{window.speechSynthesis?.cancel()}catch{}speechUI();
+}
+function speakInCore(text){
+ if(!text||document.hidden)return false;
+ const s=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
+ let voice;try{voice=s?.getVoices().find(v=>v.localService===true&&/^ru(?:[-_]|$)/i.test(v.lang||""))}catch{}
+ if(!s||!U||!voice){
+  const msg="Локальный русский голос недоступен. Проверь голоса iPhone и повтори.";
+  if(view==="sphere")speechUI(msg);else status(msg);return false
+ }
+ if(view!=="sphere")openView("sphere");
+ stopSpeech();stopMic();stopAudio();selectCluster(-1);
+ const token=++speechEpoch,parts=String(text).match(/[\s\S]{1,220}(?:\s|$)|[\s\S]{1,220}/g)||[];
+ let i=0;speechActive=true;speechUI("Подготовка речи…");
+ function fail(){if(token!==speechEpoch)return;stopSpeech();speechUI("Озвучивание не запустилось или прервано. Повтори попытку.")}
+ function next(){
+  if(token!==speechEpoch||document.hidden||view!=="sphere")return;
+  clearTimeout(speechWatch);
+  if(i>=parts.length){speechActive=false;speechStarted=false;speechWatch=0;speechUI();return}
+  try{
+   const u=new U(parts[i++]);u.lang="ru-RU";u.voice=voice;u.rate=.92;u.pitch=.85;
+   speechWatch=setTimeout(fail,6000);
+   u.onstart=()=>{if(token!==speechEpoch)return;clearTimeout(speechWatch);speechStarted=true;speechUI("DAKI говорит");speechWatch=setTimeout(fail,90000)};
+   u.onend=()=>{if(token===speechEpoch){speechStarted=false;next()}};
+   u.onerror=fail;s.speak(u);
+  }catch{fail()}
+ }
+ next();return speechActive;
+}
+$("coreSpeak").onclick=()=>{if(!awake||view!=="sphere")return;if(speechActive){stopSpeech();return}const intro="Я Даки, голосовой интерфейс Полимат. Я могу озвучить ответ, который ты вернёшь из Чат Джи Пи Ти. Что будем исследовать?";speakInCore(accepted||intro)};
 function stopMeasure(msg){measurement=null;$("measure").disabled=false;$("cancelMeasure").disabled=true;if(msg)tell("measureStatus",msg)}
 function openView(key){if(!["sphere","dialogue","research","settings"].includes(key))return;if(view!==key){drag=null;skipTap=false;importEpoch++;stopMic();stopAudio();stopSpeech();stopMeasure("Измерение остановлено при смене раздела.");cancelFrame()}view=key;syncSound();micUI($("micStatus").textContent);awake=true;app.dataset.view=key;app.classList.add("awake");tabs.hidden=false;$("panel").hidden=key==="sphere";for(const k of ["dialogue","research","settings"])$(k).hidden=k!==key;for(const b of tabs.querySelectorAll("[data-view]")){if(b.dataset.view===key)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}core.setAttribute("aria-pressed","true");core.setAttribute("aria-label","Открыть DAKI");core.disabled=key!=="sphere";tell("whisper","");if(key!=="sphere"){$("networkInfo").hidden=true;$("relationDetails").open=false;$("networkToggle").setAttribute("aria-expanded","false");}networkUI();window.scrollTo(0,0);runVisual()}
 function wake(){epoch=performance.now();openView("sphere");if(wantsAudio)void startAudio()}
@@ -331,7 +368,7 @@ core.addEventListener("click",e=>{
  openView("dialogue");
 });
 for(const b of tabs.querySelectorAll("[data-view]"))b.onclick=()=>{openView(b.dataset.view);if(view==="sphere"&&wantsAudio&&!audio)void startAudio()};
-sound.onclick=()=>{if(view!=="sphere"||capturePending)return;if(micSession)stopMic();if(audio&&audio.context.state==="running"){wantsAudio=false;stopAudio()}else{if(audio)stopAudio();wantsAudio=true;void startAudio()}syncSound()};
+sound.onclick=()=>{if(view!=="sphere"||capturePending)return;if(speechActive)stopSpeech();if(micSession)stopMic();if(audio&&audio.context.state==="running"){wantsAudio=false;stopAudio()}else{if(audio)stopAudio();wantsAudio=true;void startAudio()}syncSound()};
 function hidden(){avatarLevel=0;stopMic();stopAudio();stopSpeech();stopMeasure("Измерение прервано: приложение скрыто.");cancelFrame();drag=null;skipTap=false}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hidden();else runVisual()});
 window.addEventListener("pagehide",hidden);window.addEventListener("pageshow",()=>{if(!document.hidden)runVisual()});window.addEventListener("resize",()=>{stopMeasure("Измерение прервано: изменён размер экрана.");runVisual()});
@@ -426,7 +463,7 @@ $("saveChat").onclick=()=>{const v=$("chatURL").value.trim();if(v&&!/^https:\/\/
 function validReply(a){const s=String(a).trim();return !!s&&s.length<=12000&&s!==prepared.trim()&&s!==question.trim()&&!s.startsWith(DAKI_PROFILE)}
 $("paste").onclick=async()=>{if(copyBusy)return;const token=++op;try{const a=await navigator.clipboard.readText();if(token!==op)return;if(!validReply(a)){status("Буфер пуст, слишком длинный или содержит исходный запрос.");return}$("reply").value=a.trim();status("Проверь и прими ответ.")}catch{if(token!==op)return;$("reply").focus();status("Вставь ответ вручную.")}};
 $("accept").onclick=()=>{op++;const a=$("reply").value.trim();if(!validReply(a)){status("Вставь ответ, а не исходный запрос.");return}stopSpeech();accepted=a;acceptedStudy=prepared&&studySelection&&studyPacket(studySelection)?{packet:studyPacket(studySelection),question,answer:a,date:new Date().toISOString()}:null;reviewSaveUI();tell("answer",a);$("answerCard").hidden=false;status(prepared?"Внешний текст принят. Источник не подтверждён.":"Внешний текст принят без привязки к прежнему вопросу.")};
-$("speak").onclick=()=>{if(!accepted)return;stopSpeech();stopAudio();try{const s=window.speechSynthesis,U=window.SpeechSynthesisUtterance,voice=s?.getVoices().find(v=>v.localService===true&&/^ru(?:[-_]|$)/i.test(v.lang||""));if(!U||!voice){status("Локальный русский голос недоступен. Ответ доступен текстом.");return}const token=++speechEpoch,parts=accepted.match(/[\s\S]{1,220}(?:\s|$)|[\s\S]{1,220}/g)||[];let i=0;function next(){if(token!==speechEpoch||document.hidden||view!=="dialogue"||i>=parts.length)return;const u=new U(parts[i++]);u.lang="ru-RU";u.voice=voice;u.rate=.92;u.pitch=.85;u.onend=next;u.onerror=()=>{if(token===speechEpoch){stopSpeech();status("Озвучивание остановлено. Текст сохранён.")}};s.speak(u)}next()}catch{status("Озвучивание недоступно.")}};
+$("speak").onclick=()=>{if(accepted)speakInCore(accepted)};
 $("stopVoice").onclick=stopSpeech;
 function renderCards(found){const dest=$("results");dest.replaceChildren();if(!found.length){const p=document.createElement("p");p.textContent="В пяти публичных карточках совпадений нет.";dest.append(p);return}for(const c of found){const a=document.createElement("article"),h=document.createElement("h3"),p=document.createElement("p"),l=document.createElement("p");h.textContent=c.title;p.textContent=(c.status==="untested_hypothesis"?"Гипотеза. ":"")+c.text;l.textContent="Ограничение: "+c.limit;l.className="hint";a.append(h,p,l);if(/^https:\/\/(medlineplus\.gov|www\.nist\.gov)\//.test(c.source)){const link=document.createElement("a");link.href=c.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Источник";a.append(link)}dest.append(a)}}
 function renderCorpusLinks(){
