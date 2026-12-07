@@ -1,0 +1,1044 @@
+{
+  "schema": "polymat.version.inventory.v1",
+  "date": "2026-12-07",
+  "scope": "public GitHub repository only; no Drive data",
+  "main_tree": "077fbbc98e9f6ef8a44f404557be74ad33a96609",
+  "tree_truncated": false,
+  "files": [
+    {
+      "path": "context.html",
+      "blob": "fc0c50d5e679f1b79369bd89547115c190550c16",
+      "bytes": 44281
+    },
+    {
+      "path": "daki-supertonic-002.html",
+      "blob": "f3caa2416551a8a105dfe8ad4b69f49a11e41197",
+      "bytes": 8097
+    },
+    {
+      "path": "daki-supertonic-worker-002.js",
+      "blob": "717ee2d6b12974ed4bbc29d7ce0707a7b592d860",
+      "bytes": 22731
+    },
+    {
+      "path": "daki-trial/daki-greeting.mp3",
+      "blob": "b3df1213e9d54b879a65b709a055573be6e37d77",
+      "bytes": 1080
+    },
+    {
+      "path": "daki-trial/lab-public.js",
+      "blob": "f10184a1a4fbeb63b018d650cc0efc028924dc47",
+      "bytes": 5707
+    },
+    {
+      "path": "daki-trial/silan-icon.svg",
+      "blob": "e7e15bfb10cbecd8575ed61c635b2f20d19e0001",
+      "bytes": 669
+    },
+    {
+      "path": "daki-trial/silan-v24.css",
+      "blob": "634153c8b59ffcb3ec3dece3440ee4d4d37cc2a0",
+      "bytes": 11588
+    },
+    {
+      "path": "daki-trial/silan-v24.js",
+      "blob": "f9718bed11a3c308b9a96ac08aa4636d06b3cf4f",
+      "bytes": 99199
+    },
+    {
+      "path": "daki-trial/silan.html",
+      "blob": "dea8f08e4fd717ee067f24e5ac67d00cd26127f4",
+      "bytes": 18231
+    },
+    {
+      "path": "daki-trial/silan.webmanifest",
+      "blob": "eb27d6a9eb7fa491c9f5023df0246dbb8ef2a135",
+      "bytes": 380
+    },
+    {
+      "path": "daki-voice-lab-001.html",
+      "blob": "b2e933303c71be4d95eac91bbcfcf03867f1be20",
+      "bytes": 20216
+    },
+    {
+      "path": "dialogue.html",
+      "blob": "24ef6627833da27a2d98f89db28eb73ff7140e3c",
+      "bytes": 58348
+    },
+    {
+      "path": "index.html",
+      "blob": "3096abf74baa72cfff04d10d4dae27c9848f7637",
+      "bytes": 10254
+    },
+    {
+      "path": "jarvis.html",
+      "blob": "4d0ce76d6e84fa946693da613265253f441dfcf3",
+      "bytes": 80699
+    },
+    {
+      "path": "knowledge.html",
+      "blob": "feb764e29612ec966ad8fc8ede79825323437ea5",
+      "bytes": 19817
+    },
+    {
+      "path": "lab.html",
+      "blob": "f9259231a63c27cb955840387f14507d09b1d169",
+      "bytes": 12734
+    },
+    {
+      "path": "live.html",
+      "blob": "cb422cbf3f9424d22e7877c2e355ea0c2cb575df",
+      "bytes": 66701
+    },
+    {
+      "path": "local-engine-p30.js",
+      "blob": "3347eeabdb59ae7f288adbb95cc53d77f209ef24",
+      "bytes": 3168
+    },
+    {
+      "path": "local-engine-p301.js",
+      "blob": "4b16ecdc6e0f524ea436fe1526e878b487b92973",
+      "bytes": 3698
+    },
+    {
+      "path": "local-engine-p302.js",
+      "blob": "69b91f1c6471220f0ad2e1d69a3d9c51728f00ec",
+      "bytes": 4291
+    },
+    {
+      "path": "local-engine-p32.js",
+      "blob": "5ce8f6d58278ba6bed4ddddb3dd2f27d88a6b433",
+      "bytes": 4656
+    },
+    {
+      "path": "local-engine-p404.js",
+      "blob": "ae6d75458b0847172844a7d316563f67e1760e61",
+      "bytes": 5450
+    },
+    {
+      "path": "memory.html",
+      "blob": "e45d835c5c8442d8ee2533e6cc25dba4ab1b2a05",
+      "bytes": 9424
+    },
+    {
+      "path": "memory/cards/BIO-001.json",
+      "blob": "8fd7f34ce67113c8b70281a4e890b4c1d1a509a8",
+      "bytes": 749
+    },
+    {
+      "path": "memory/cards/MED-001.json",
+      "blob": "d17a97d3a5205c5ad3a8e156d92dc1234054342f",
+      "bytes": 739
+    },
+    {
+      "path": "memory/cards/MED-002.json",
+      "blob": "aeb3eabbd19433215835b02a415625b474ce9058",
+      "bytes": 792
+    },
+    {
+      "path": "memory/cards/RES-001.json",
+      "blob": "710b1fe3fa289b7d994bf73394f48601d4f20480",
+      "bytes": 915
+    },
+    {
+      "path": "memory/cards/TEC-001.json",
+      "blob": "de698eb2aeb6660bf72965a0a1919992a65754e8",
+      "bytes": 774
+    },
+    {
+      "path": "memory/index.json",
+      "blob": "e3dd5e1b70064f53bd0c87041fb98762fe794637",
+      "bytes": 2829
+    },
+    {
+      "path": "microscope.html",
+      "blob": "9ef450ba2d94598d06a97920f72700e124031802",
+      "bytes": 70677
+    },
+    {
+      "path": "neural-voice-p403.js",
+      "blob": "3f37df4b37541b8ac574b7d6ae3e463f2e42b2c8",
+      "bytes": 3476
+    },
+    {
+      "path": "neural-voice-p404.js",
+      "blob": "5c5a8d42623f5217a618018fec2a89a282e81827",
+      "bytes": 4578
+    },
+    {
+      "path": "research.html",
+      "blob": "f872c3992e946dcd31eeab4683c94a305206f57c",
+      "bytes": 33400
+    },
+    {
+      "path": "silan-lab/AUDIT-0.4.md",
+      "blob": "d856258cb0ce3e677d354553a02eeae0121ae0e7",
+      "bytes": 4070
+    },
+    {
+      "path": "silan-lab/daki-greeting.mp3",
+      "blob": "b3df1213e9d54b879a65b709a055573be6e37d77",
+      "bytes": 1080
+    },
+    {
+      "path": "silan-lab/lab-boot.js",
+      "blob": "4fb2c9c87a6ff7a36e26169fd72e0675327cef4c",
+      "bytes": 1007
+    },
+    {
+      "path": "silan-lab/lab-public.js",
+      "blob": "f10184a1a4fbeb63b018d650cc0efc028924dc47",
+      "bytes": 5707
+    },
+    {
+      "path": "silan-lab/lab-shell.css",
+      "blob": "a55757e95d2177f2c5a627be57d2f6af6aea5146",
+      "bytes": 3986
+    },
+    {
+      "path": "silan-lab/lab-shell.js",
+      "blob": "4a80c729c5d39fb77e009172742f5ea8fdef6b9c",
+      "bytes": 7567
+    },
+    {
+      "path": "silan-lab/laboratory-archive.html",
+      "blob": "d6efc1378b23b5047fa3a09299584d1809dfcdfc",
+      "bytes": 38137
+    },
+    {
+      "path": "silan-lab/laboratory.html",
+      "blob": "1201c7632f8f026141ac82d2cbe2cd8ea8d20d33",
+      "bytes": 276
+    },
+    {
+      "path": "silan-lab/living-sphere.css",
+      "blob": "77246343c07179b899ba1461c674666dd57f7e54",
+      "bytes": 2546
+    },
+    {
+      "path": "silan-lab/living-sphere.js",
+      "blob": "70ff44583f5f5881547029b2d67b05f4fed16712",
+      "bytes": 7855
+    },
+    {
+      "path": "silan-lab/memory/cards/BIO-001.json",
+      "blob": "8fd7f34ce67113c8b70281a4e890b4c1d1a509a8",
+      "bytes": 749
+    },
+    {
+      "path": "silan-lab/memory/cards/MED-001.json",
+      "blob": "d17a97d3a5205c5ad3a8e156d92dc1234054342f",
+      "bytes": 739
+    },
+    {
+      "path": "silan-lab/memory/cards/MED-002.json",
+      "blob": "aeb3eabbd19433215835b02a415625b474ce9058",
+      "bytes": 792
+    },
+    {
+      "path": "silan-lab/memory/cards/RES-001.json",
+      "blob": "710b1fe3fa289b7d994bf73394f48601d4f20480",
+      "bytes": 915
+    },
+    {
+      "path": "silan-lab/memory/cards/TEC-001.json",
+      "blob": "de698eb2aeb6660bf72965a0a1919992a65754e8",
+      "bytes": 774
+    },
+    {
+      "path": "silan-lab/memory/index.json",
+      "blob": "e3dd5e1b70064f53bd0c87041fb98762fe794637",
+      "bytes": 2829
+    },
+    {
+      "path": "silan-lab/silan-icon.svg",
+      "blob": "e7e15bfb10cbecd8575ed61c635b2f20d19e0001",
+      "bytes": 669
+    },
+    {
+      "path": "silan-lab/silan-preview.js",
+      "blob": "30575f36bca6122afff9df0a7da980c41cee2574",
+      "bytes": 108224
+    },
+    {
+      "path": "silan-lab/silan-v10.css",
+      "blob": "9e3846075704794b38a5a237e112882e20f9af21",
+      "bytes": 7674
+    },
+    {
+      "path": "silan-lab/silan-v10.js",
+      "blob": "f19ecd3eac394ba047317906ea7b79732cf842ca",
+      "bytes": 45698
+    },
+    {
+      "path": "silan-lab/silan-v11.css",
+      "blob": "a1419db08fe65f0205934f4a4325ee2c7a4c5661",
+      "bytes": 7754
+    },
+    {
+      "path": "silan-lab/silan-v11.js",
+      "blob": "c1f14aea2cd667e13e6cf383a60d1e2e474ac170",
+      "bytes": 51452
+    },
+    {
+      "path": "silan-lab/silan-v12.css",
+      "blob": "2c7e608bc1a2fc1fa4056dd1adc55643c759c8c0",
+      "bytes": 7835
+    },
+    {
+      "path": "silan-lab/silan-v12.js",
+      "blob": "5b993b19356500c2e8c98dc6410e27986ec08cb9",
+      "bytes": 56649
+    },
+    {
+      "path": "silan-lab/silan-v13.css",
+      "blob": "2c7e608bc1a2fc1fa4056dd1adc55643c759c8c0",
+      "bytes": 7835
+    },
+    {
+      "path": "silan-lab/silan-v13.js",
+      "blob": "362645080d1e5ca5c43b333511588813f5bed629",
+      "bytes": 57223
+    },
+    {
+      "path": "silan-lab/silan-v14.css",
+      "blob": "16c5dc5ee0b305fb8ee673104e59b86b2ddb34b1",
+      "bytes": 8670
+    },
+    {
+      "path": "silan-lab/silan-v14.js",
+      "blob": "c8821afc87552b9cea110fc293452cb4bc051c1a",
+      "bytes": 57300
+    },
+    {
+      "path": "silan-lab/silan-v15.css",
+      "blob": "2cda5efeaf3c62c6edcdd3a5fd6eb7a40ffd0c16",
+      "bytes": 9099
+    },
+    {
+      "path": "silan-lab/silan-v15.js",
+      "blob": "c6d467cfc05a80f35db7f16132d7ee9a51c0ce4d",
+      "bytes": 57292
+    },
+    {
+      "path": "silan-lab/silan-v16.css",
+      "blob": "ef31b8f4d98dd3552f16e78591d9fb4d96650f45",
+      "bytes": 9166
+    },
+    {
+      "path": "silan-lab/silan-v16.js",
+      "blob": "07d7f966d74f9756cab1a08475a8b4e75d398019",
+      "bytes": 58008
+    },
+    {
+      "path": "silan-lab/silan-v17.css",
+      "blob": "ec3a98d8277a3c383a4e7b2aa2e16af2644f494d",
+      "bytes": 9331
+    },
+    {
+      "path": "silan-lab/silan-v17.js",
+      "blob": "1b7c7650d3a96cd64fc709a9cd943d5f41c014f9",
+      "bytes": 59890
+    },
+    {
+      "path": "silan-lab/silan-v18.css",
+      "blob": "578aa649b687315c4b0cd99aaf1570e0ab990382",
+      "bytes": 9689
+    },
+    {
+      "path": "silan-lab/silan-v18.js",
+      "blob": "1d366172f722048b1d33019bb386576fadb7abfb",
+      "bytes": 60266
+    },
+    {
+      "path": "silan-lab/silan-v19.css",
+      "blob": "20d4b7c0b86985d3e2e74405093a8afc79a274c5",
+      "bytes": 9966
+    },
+    {
+      "path": "silan-lab/silan-v19.js",
+      "blob": "92bc4739b91e4795b06f9d181616dc1aae657d57",
+      "bytes": 64223
+    },
+    {
+      "path": "silan-lab/silan-v20.css",
+      "blob": "4e72d76c35725d3a8e085b6f1881925255da4d40",
+      "bytes": 10177
+    },
+    {
+      "path": "silan-lab/silan-v20.js",
+      "blob": "aa5e52267fb9778a19ecd3809f64fe77002c6cf6",
+      "bytes": 67239
+    },
+    {
+      "path": "silan-lab/silan-v21.css",
+      "blob": "d178f2126ce80dc6c4abd02649a96c886edd9232",
+      "bytes": 10457
+    },
+    {
+      "path": "silan-lab/silan-v21.js",
+      "blob": "061fd975e2790b29b4f50addfaee55820575ce10",
+      "bytes": 75039
+    },
+    {
+      "path": "silan-lab/silan-v22.css",
+      "blob": "4e408a7312be727369b7370b0a0faee08fa67274",
+      "bytes": 10780
+    },
+    {
+      "path": "silan-lab/silan-v22.js",
+      "blob": "ea77cc4d43bbb285f981c7c42d94685c8c14708e",
+      "bytes": 77877
+    },
+    {
+      "path": "silan-lab/silan-v23.css",
+      "blob": "071bdb6d9bf120016569039e3d8755c8fd462e5a",
+      "bytes": 10949
+    },
+    {
+      "path": "silan-lab/silan-v23.js",
+      "blob": "bcba627c97b08b2c4a84c7b7b5d289cda0e857bf",
+      "bytes": 82415
+    },
+    {
+      "path": "silan-lab/silan-v24.css",
+      "blob": "634153c8b59ffcb3ec3dece3440ee4d4d37cc2a0",
+      "bytes": 11588
+    },
+    {
+      "path": "silan-lab/silan-v24.js",
+      "blob": "f5ecb5cdd7995bb36e126e0722deb161a01d2ca7",
+      "bytes": 94047
+    },
+    {
+      "path": "silan-lab/silan-v4.css",
+      "blob": "1347589700a768cfdd49dd96f091d03413294ede",
+      "bytes": 4279
+    },
+    {
+      "path": "silan-lab/silan-v4.js",
+      "blob": "d7f8582085ac08a3fcf4f56000ae6fe2ccbae950",
+      "bytes": 28426
+    },
+    {
+      "path": "silan-lab/silan-v5.css",
+      "blob": "17eed26c9fb598f1bdc5fa8b0f9d89ff3f6c79d1",
+      "bytes": 5034
+    },
+    {
+      "path": "silan-lab/silan-v5.js",
+      "blob": "74913cfc70719f24ab08d2cf2795992c30d8f150",
+      "bytes": 33818
+    },
+    {
+      "path": "silan-lab/silan-v6.css",
+      "blob": "40fa34a2c9e227d73f2842755605be3eb091f6ba",
+      "bytes": 5250
+    },
+    {
+      "path": "silan-lab/silan-v6.js",
+      "blob": "caf44c2fa9e597c3b654b696530cf9fabd388071",
+      "bytes": 40925
+    },
+    {
+      "path": "silan-lab/silan-v7.css",
+      "blob": "c06691a9c7c2c39ea15bd159957f435dafa922bd",
+      "bytes": 7374
+    },
+    {
+      "path": "silan-lab/silan-v7.js",
+      "blob": "963f86cca60b31fa9d9d273f8c34e0e90b2cc2e3",
+      "bytes": 40913
+    },
+    {
+      "path": "silan-lab/silan-v8.css",
+      "blob": "8a1169963faf2af4743b1e326e47c8ea15941c1b",
+      "bytes": 7464
+    },
+    {
+      "path": "silan-lab/silan-v8.js",
+      "blob": "d2ee998d09a0928de74e0df20036a69240865f25",
+      "bytes": 42586
+    },
+    {
+      "path": "silan-lab/silan-v9.css",
+      "blob": "9e3846075704794b38a5a237e112882e20f9af21",
+      "bytes": 7674
+    },
+    {
+      "path": "silan-lab/silan-v9.js",
+      "blob": "f82df866cd65823b2cfbd86e83843f4b611625f6",
+      "bytes": 44460
+    },
+    {
+      "path": "silan-lab/silan.html",
+      "blob": "016d179804f45536d8fc9d9a155d4ee30b80946a",
+      "bytes": 17816
+    },
+    {
+      "path": "silan-lab/silan.webmanifest",
+      "blob": "6ab417f82dab69495d7dd286989f93cf05e8bea8",
+      "bytes": 380
+    },
+    {
+      "path": "silan.html",
+      "blob": "1c7efe6810dc171e8ca0a40fd026a0610313c684",
+      "bytes": 121238
+    },
+    {
+      "path": "spectral.html",
+      "blob": "2246b669cc72163fc6ad66f5fb88ca2b7d7adb19",
+      "bytes": 67923
+    },
+    {
+      "path": "tests/silan-attention-v22.mjs",
+      "blob": "3d0d5197b32f42959c1a22378b1fc872f4c612fa",
+      "bytes": 34171
+    },
+    {
+      "path": "tests/silan-avatar-v11.mjs",
+      "blob": "c71475953283047c3f1c01fad02a8d3222e220ff",
+      "bytes": 20791
+    },
+    {
+      "path": "tests/silan-clusters-v5.mjs",
+      "blob": "77012f19cee6aa39e381b07994e597d0b8af5316",
+      "bytes": 11472
+    },
+    {
+      "path": "tests/silan-core-v9.mjs",
+      "blob": "88d75722ffcde5bf5015f1759a767628d892cd17",
+      "bytes": 18033
+    },
+    {
+      "path": "tests/silan-core-voice-fix.mjs",
+      "blob": "d7d2f71278a1da276c79ec865e1c941cb33e5f25",
+      "bytes": 38773
+    },
+    {
+      "path": "tests/silan-corpus-cells-v19.mjs",
+      "blob": "b4b06e546911c044262d89bd8a1d52c01977eb77",
+      "bytes": 28173
+    },
+    {
+      "path": "tests/silan-depth-v10.mjs",
+      "blob": "7792cc817fa5943d9d3ca2048004589831ba4f5a",
+      "bytes": 19114
+    },
+    {
+      "path": "tests/silan-direct-v18.mjs",
+      "blob": "8ca2a03e0f7faf88412771b29b291182f83369b1",
+      "bytes": 26115
+    },
+    {
+      "path": "tests/silan-functional-v17.mjs",
+      "blob": "83ad636c91c1a8c48d84c12c17af3996c615d07a",
+      "bytes": 25654
+    },
+    {
+      "path": "tests/silan-heart-motion-v8.mjs",
+      "blob": "b9a66eba173dd87f81202765e47099b56e8e94e3",
+      "bytes": 16055
+    },
+    {
+      "path": "tests/silan-homeostasis-v24.mjs",
+      "blob": "a32ebb681dd60a307b501d3b7239e7d45b16408a",
+      "bytes": 37191
+    },
+    {
+      "path": "tests/silan-jarvis-voice-fix.mjs",
+      "blob": "24bcce37f95fca07917a55468ee418b95bbee735",
+      "bytes": 41196
+    },
+    {
+      "path": "tests/silan-linked-study-v20.mjs",
+      "blob": "8b88a2a93771f62446183bf117f4e9ee12fcf07b",
+      "bytes": 30124
+    },
+    {
+      "path": "tests/silan-meta-v23.mjs",
+      "blob": "8ee75c5c1e886994ece28f2bed2473deb1c1de76",
+      "bytes": 35625
+    },
+    {
+      "path": "tests/silan-quiet-content-v15.mjs",
+      "blob": "3b67668e3aca2f93b3d4b9edb2ae792ebcbd1918",
+      "bytes": 23210
+    },
+    {
+      "path": "tests/silan-quiet-v14.mjs",
+      "blob": "1182b06cd5049d53816af47d243505cb63206370",
+      "bytes": 22545
+    },
+    {
+      "path": "tests/silan-quiet-v7.mjs",
+      "blob": "968f2b179329281d0fd8ddc34e7cd294ad9b4837",
+      "bytes": 15288
+    },
+    {
+      "path": "tests/silan-resonance-v6.mjs",
+      "blob": "3bc1029e3d8892b4a0f178d028633d57f02a2638",
+      "bytes": 14644
+    },
+    {
+      "path": "tests/silan-review-v21.mjs",
+      "blob": "b4b6be8b4003129672f65fea4b79b6835efb12b1",
+      "bytes": 32809
+    },
+    {
+      "path": "tests/silan-subtle-v13.mjs",
+      "blob": "73032a56bc4709e5399e0c46742dcf2fd23d0461",
+      "bytes": 22196
+    },
+    {
+      "path": "tests/silan-touch-v16.mjs",
+      "blob": "d91aeed428aa79c4087022272674899f065267bf",
+      "bytes": 24338
+    },
+    {
+      "path": "tests/silan-unified-v4.mjs",
+      "blob": "2282726c88267d2de1dee3b8b9cc13cbf1bdf5a3",
+      "bytes": 10513
+    },
+    {
+      "path": "tests/silan-vitruvian-v12.mjs",
+      "blob": "04c11ee4924bf1829344109ca4eb419e2aec2802",
+      "bytes": 21732
+    },
+    {
+      "path": "tests/silan-voice-audio-fix.mjs",
+      "blob": "35765c65cc4cc2571479e93814cdb66ed7b0a666",
+      "bytes": 39484
+    }
+  ],
+  "duplicate_blobs": [
+    {
+      "blob": "b3df1213e9d54b879a65b709a055573be6e37d77",
+      "paths": [
+        "daki-trial/daki-greeting.mp3",
+        "silan-lab/daki-greeting.mp3"
+      ]
+    },
+    {
+      "blob": "f10184a1a4fbeb63b018d650cc0efc028924dc47",
+      "paths": [
+        "daki-trial/lab-public.js",
+        "silan-lab/lab-public.js"
+      ]
+    },
+    {
+      "blob": "e7e15bfb10cbecd8575ed61c635b2f20d19e0001",
+      "paths": [
+        "daki-trial/silan-icon.svg",
+        "silan-lab/silan-icon.svg"
+      ]
+    },
+    {
+      "blob": "634153c8b59ffcb3ec3dece3440ee4d4d37cc2a0",
+      "paths": [
+        "daki-trial/silan-v24.css",
+        "silan-lab/silan-v24.css"
+      ]
+    },
+    {
+      "blob": "8fd7f34ce67113c8b70281a4e890b4c1d1a509a8",
+      "paths": [
+        "memory/cards/BIO-001.json",
+        "silan-lab/memory/cards/BIO-001.json"
+      ]
+    },
+    {
+      "blob": "d17a97d3a5205c5ad3a8e156d92dc1234054342f",
+      "paths": [
+        "memory/cards/MED-001.json",
+        "silan-lab/memory/cards/MED-001.json"
+      ]
+    },
+    {
+      "blob": "aeb3eabbd19433215835b02a415625b474ce9058",
+      "paths": [
+        "memory/cards/MED-002.json",
+        "silan-lab/memory/cards/MED-002.json"
+      ]
+    },
+    {
+      "blob": "710b1fe3fa289b7d994bf73394f48601d4f20480",
+      "paths": [
+        "memory/cards/RES-001.json",
+        "silan-lab/memory/cards/RES-001.json"
+      ]
+    },
+    {
+      "blob": "de698eb2aeb6660bf72965a0a1919992a65754e8",
+      "paths": [
+        "memory/cards/TEC-001.json",
+        "silan-lab/memory/cards/TEC-001.json"
+      ]
+    },
+    {
+      "blob": "e3dd5e1b70064f53bd0c87041fb98762fe794637",
+      "paths": [
+        "memory/index.json",
+        "silan-lab/memory/index.json"
+      ]
+    },
+    {
+      "blob": "9e3846075704794b38a5a237e112882e20f9af21",
+      "paths": [
+        "silan-lab/silan-v10.css",
+        "silan-lab/silan-v9.css"
+      ]
+    },
+    {
+      "blob": "2c7e608bc1a2fc1fa4056dd1adc55643c759c8c0",
+      "paths": [
+        "silan-lab/silan-v12.css",
+        "silan-lab/silan-v13.css"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "name": "daki-adaptive-pwa",
+      "head": "ac68481e3ab35c8af144306cabd41b7904011aaa",
+      "inspection": "selected tree inspected; some files inspected"
+    },
+    {
+      "name": "daki-chatgpt-handoff",
+      "head": "6753ca8da42311428242cc7571f0a584e12bc131",
+      "inspection": "selected tree inspected; some files inspected"
+    },
+    {
+      "name": "daki-iphone",
+      "head": "562eee1fdb444469b5193ab41de13a08239e7fd0",
+      "inspection": "selected tree inspected; some files inspected"
+    },
+    {
+      "name": "daki-morphing-candidate",
+      "head": "d882bf18d9cf7d9ef6a380c68a72b458b4d9f12f",
+      "inspection": "selected tree inspected; some files inspected"
+    },
+    {
+      "name": "daki-personal-siwc",
+      "head": "eca491434e5bab0f54b5bfed55950e4ef6e039bf",
+      "inspection": "selected tree inspected; some files inspected"
+    },
+    {
+      "name": "daki-safe-launch",
+      "head": "8a86662aefa94417ce75f24e08226ff3a7b454d5",
+      "inspection": "selected tree inspected; some files inspected"
+    },
+    {
+      "name": "main",
+      "head": "077fbbc98e9f6ef8a44f404557be74ad33a96609",
+      "inspection": "tree and selected sources inspected"
+    },
+    {
+      "name": "review/daki-continuity-001",
+      "head": "3a12bdfcf4512e9a9ecea6561a7cbfced15d8438",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-attention-v22",
+      "head": "d0d25491ab7fe44aca1362fce7437c8442c27d40",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-clean-interior",
+      "head": "df41f09ae87a520393fa62e8c8833689d39e82b0",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-cluster-v5",
+      "head": "10a7c5c7a0606704d1597e0bcc87843a8d6981fc",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-core-v9",
+      "head": "54c66629d7dc0c2a74ff7e2e5dbdf43f65acf2a8",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-core-voice-fix",
+      "head": "6dc8e479ea6c3820f93e24651e6aaaa1b09604b0",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-corpus-cells-v19",
+      "head": "4dbc780486d759dcf64aaefe6f640a031f46f006",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-daki-avatar-v11",
+      "head": "ca5909089f38cbc5d9f7233ab796315e45a704d3",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-depth-v10",
+      "head": "3c515b49ddc3ae81715b50ebd74b78d022cf672f",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-direct-v18",
+      "head": "331e1416d0e24fa901ff7b6cbfdfe76568313fe8",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-functional-v17",
+      "head": "01cf93d4522c830f9ebcd8c7faec3b8ca77b260e",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-heart-motion-v8",
+      "head": "7b01e8a7e835a299513a4071340ae8e9b954f928",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-homeostasis-v24",
+      "head": "671ea0dbcc408fac95592750fc5a11a609fcb573",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-jarvis-voice-fix",
+      "head": "ad899c46058a6124c348120348c7a2e7e1e3b267",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-lab-ios-repair",
+      "head": "ec04bc69bf050bbd6666a9a140884bef9badbca3",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-lab-release",
+      "head": "b65c8169f6a422ea80d50565a18d2a9cc284e499",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-linked-study-v20",
+      "head": "9fafc11e6ccb165c5bb912e5822e00e60de13268",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-living-entry",
+      "head": "07d75ed516c8939568890159eab6fd3de0aaed6d",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-meta-v23",
+      "head": "958bcc28eedaaec65f64a19f02108f4af926b961",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-quiet-content-v15",
+      "head": "0493f23f50e8ec84838297f2106c3a45c1d90189",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-quiet-v7",
+      "head": "b5cdbf6c9ec601fc1aee1ff401227c55a0cb7853",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-quiet-v14",
+      "head": "db179a407d4de9cbf143ba97b475473470daefdc",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-resonance-v6",
+      "head": "9e294a8b852664b2b143bfde9172391670049f39",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-review-v21",
+      "head": "a5fe30793050c6f6d3c5c141962af29abdf533be",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-subtle-v13",
+      "head": "64b16a0e6efa4aada04b60a5d306b09d72f5c6a7",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-touch-v16",
+      "head": "8da315a36296418f467b366db5c4cf33655142a6",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-unified-v4",
+      "head": "45583d0ff6602a95e283ea08b58d7fc13467cb04",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-vitruvian-v12",
+      "head": "e45a22a3f3f43365045e03c6cfd6749c4b6e7230",
+      "inspection": "listed, not fully audited"
+    },
+    {
+      "name": "silan-voice-audio-fix",
+      "head": "6bd7a6413f17e67722820e78f4f95528b1dd8847",
+      "inspection": "listed, not fully audited"
+    }
+  ],
+  "lineage": [
+    {
+      "version": 4,
+      "path": "silan-lab/silan-v4.js",
+      "feature": "unified interface and heartbeat",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 5,
+      "path": "silan-lab/silan-v5.js",
+      "feature": "cluster selection and depth control",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 6,
+      "path": "silan-lab/silan-v6.js",
+      "feature": "microphone resonance functions",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 7,
+      "path": "silan-lab/silan-v7.js",
+      "feature": "quiet interface candidate; microphone and clusters retained",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 8,
+      "path": "silan-lab/silan-v8.js",
+      "feature": "heartbeat/motion test lineage",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 9,
+      "path": "silan-lab/silan-v9.js",
+      "feature": "core test lineage",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 10,
+      "path": "silan-lab/silan-v10.js",
+      "feature": "depthLight",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 11,
+      "path": "silan-lab/silan-v11.js",
+      "feature": "avatar image processing",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 12,
+      "path": "silan-lab/silan-v12.js",
+      "feature": "Vitruvian rendering",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 13,
+      "path": "silan-lab/silan-v13.js",
+      "feature": "subtle avatar candidate",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 14,
+      "path": "silan-lab/silan-v14.js",
+      "feature": "quiet UI candidate",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 15,
+      "path": "silan-lab/silan-v15.js",
+      "feature": "quiet content candidate",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 16,
+      "path": "silan-lab/silan-v16.js",
+      "feature": "touch candidate",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 17,
+      "path": "silan-lab/silan-v17.js",
+      "feature": "card rendering and corpus links",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 18,
+      "path": "silan-lab/silan-v18.js",
+      "feature": "spatialLink",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 19,
+      "path": "silan-lab/silan-v19.js",
+      "feature": "corpusCells and openCell",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 20,
+      "path": "silan-lab/silan-v20.js",
+      "feature": "related cells and studyPacket",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 21,
+      "path": "silan-lab/silan-v21.js",
+      "feature": "review log and decisions",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 22,
+      "path": "silan-lab/silan-v22.js",
+      "feature": "deriveAttention",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 23,
+      "path": "silan-lab/silan-v23.js",
+      "feature": "auditAttention and benchmarkAttention",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    },
+    {
+      "version": 24,
+      "path": "silan-lab/silan-v24.js",
+      "feature": "homeostasisAssessment and neural/system voice",
+      "scope": "static source markers and/or test filename; not proof of working feature"
+    }
+  ],
+  "candidates": [
+    {
+      "branch": "daki-morphing-candidate",
+      "purpose": "decorative shell morphing separated from semantic nodes and hit geometry; distinct from chat VER-001",
+      "status": "source markers inspected; runtime not tested"
+    },
+    {
+      "branch": "daki-personal-siwc",
+      "purpose": "local runtime candidate; authorization and plan consent gates",
+      "status": "documentation reviewed; no eligibility or inference verified"
+    },
+    {
+      "branch": "daki-iphone",
+      "purpose": "manual/Shortcuts handoff",
+      "status": "documentation reviewed; device not tested"
+    },
+    {
+      "branch": "daki-adaptive-pwa",
+      "purpose": "adaptive PWA",
+      "status": "tree inspected; selected test source read"
+    },
+    {
+      "branch": "daki-safe-launch",
+      "purpose": "gateway candidate",
+      "status": "deployment document reviewed; no paid services or deployment authorized"
+    }
+  ],
+  "constraints": [
+    "Preserve main and approved chat VER-001.",
+    "Do not conflate version number with quality or merge untested features.",
+    "No public exposure of private archive, tokens or history.",
+    "Do not claim full integration or test coverage from inventory."
+  ],
+  "next": "Compare candidate source differences and rerun existing tests before any merge."
+}
