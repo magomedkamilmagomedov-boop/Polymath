@@ -1,0 +1,19 @@
+{
+  "id": "./silan.html",
+  "name": "POLYMAT · DAKI Test",
+  "short_name": "DAKI Test",
+  "lang": "ru",
+  "start_url": "./silan.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030812",
+  "theme_color": "#030812",
+  "icons": [
+    {
+      "src": "./silan-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
