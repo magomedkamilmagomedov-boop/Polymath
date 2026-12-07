@@ -15,7 +15,7 @@
   "evidence": "Повторное чтение VER-001 из GitHub",
   "reference": "https://github.com/magomedkamilmagomedov-boop/Polymath/blob/review/daki-continuity-001/daki-trial/daki-evolution-ver001.html",
   "limitations": "Не тест исполнения в браузере"
-}</pre></details></section><section><h2>Пилотные ячейки знаний</h2><small>Пять существующих публичных карточек, отдельные от геометрии. Номера узлов — технические адреса, не научная классификация. Источники и статусы карточек показываются без изменения; они не являются новой проверкой утверждений.</small><label>Тематический запрос<input id="knowledgeQuery" type="search" maxlength="500" placeholder="Например, генетика и синдром Бругада"></label><button id="runKnowledgeQuery">Активировать знания по запросу</button><p id="queryStatus" role="status">Поиск по пяти публичным карточкам.</p><div id="queryResults"></div><p id="regulatorStatus" role="status">Активация не проверена.</p><p id="metaReviewStatus">Метааудит журнала SILAN недоступен.</p><p id="unifiedArchiveStatus" role="status">Google Drive: состояние указателя не проверено.</p><label>Ячейка<select id="knowledgeCell"><option value="">Не выбрана</option><option value="MED-001">MED-001</option><option value="BIO-001">BIO-001</option><option value="MED-002">MED-002</option><option value="TEC-001">TEC-001</option><option value="RES-001">RES-001</option></select></label><p id="cellStatus" role="status">Карточка не прочитана.</p><h3 id="cellTitle"></h3><p id="cellText"></p><p id="cellLimit"></p><p id="cellSource"></p><p id="cellOrigin"></p><p id="cellRevision"></p><p id="cellStatusDetail"></p><button id="loadEdges">Показать связи из публичного индекса</button><p id="edgeStatus" role="status">Индекс связей не прочитан.</p><ul id="edgeList"></ul></section><section id="archive"><h2>MEMORY BRIDGE 001 · Архив</h2><small>Загрузи существующий CSV-указатель с Google Drive. Поиск выполняется локально в памяти страницы; содержимое документов не загружается. Для чтения выбранного источника передай запрос в ChatGPT. Никакой автоматической авторизации или синхронизации.</small><label>Указатель архива<input id="archiveFile" type="file" accept=".csv,text/csv,text/plain"></label><label>Поиск<input id="archiveQuery" type="search" maxlength="300" placeholder="Например, DAKI" disabled></label><button id="archiveSearch" disabled>Найти в указателе</button><p id="archiveStatus" role="status">Указатель не загружен.</p><label>Найденные источники<select id="archiveResults" size="4" disabled></select></label><button id="archiveCopy" disabled>Копировать запрос к источнику</button><textarea id="archiveRequest" readonly aria-label="Запрос на чтение источника" hidden></textarea><button id="archiveClear">Очистить локальный указатель</button></section><section><h2>CONTINUITY-001 · Передача контекста</h2><label>Следующая задача (без секретов и персональных данных)<textarea id="task" maxlength="4000" placeholder="Что продолжить в ChatGPT"></textarea></label><button id="copy">Копировать пакет восстановления</button><button id="open">Открыть ChatGPT</button><p id="copyStatus" role="status"></p><small>Пакет передаётся вручную: вставь его в чат. Никакой автоматической отправки, фоновой синхронизации, доступа к истории чата или API. Не записывает введённые данные в хранилище.</small><textarea id="packet" readonly aria-label="Пакет восстановления"></textarea></section>
+}</pre></details></section><section><h2>Пилотные ячейки знаний</h2><small>Пять существующих публичных карточек, отдельные от геометрии. Номера узлов — технические адреса, не научная классификация. Источники и статусы карточек показываются без изменения; они не являются новой проверкой утверждений.</small><label>Тематический запрос<input id="knowledgeQuery" type="search" maxlength="500" placeholder="Например, генетика и синдром Бругада"></label><button id="runKnowledgeQuery">Активировать знания по запросу</button><p id="queryStatus" role="status">Поиск по пяти публичным карточкам.</p><div id="queryResults"></div><p id="regulatorStatus" role="status">Активация не проверена.</p><p id="metaReviewStatus">Метааудит журнала SILAN недоступен.</p><details><summary>Метааудит существующего журнала</summary><small>Явный локальный импорт JSON SILAN (schema 1). Исходный журнал не меняется, содержимое не отправляется и не сохраняется. Показаны только агрегаты.</small><input type="file" id="reviewFile" accept=".json,application/json"><button id="reviewClear">Очистить импорт</button><div id="reviewSummary"></div></details><p id="unifiedArchiveStatus" role="status">Google Drive: состояние указателя не проверено.</p><label>Ячейка<select id="knowledgeCell"><option value="">Не выбрана</option><option value="MED-001">MED-001</option><option value="BIO-001">BIO-001</option><option value="MED-002">MED-002</option><option value="TEC-001">TEC-001</option><option value="RES-001">RES-001</option></select></label><p id="cellStatus" role="status">Карточка не прочитана.</p><h3 id="cellTitle"></h3><p id="cellText"></p><p id="cellLimit"></p><p id="cellSource"></p><p id="cellOrigin"></p><p id="cellRevision"></p><p id="cellStatusDetail"></p><button id="loadEdges">Показать связи из публичного индекса</button><p id="edgeStatus" role="status">Индекс связей не прочитан.</p><ul id="edgeList"></ul></section><section id="archive"><h2>MEMORY BRIDGE 001 · Архив</h2><small>Загрузи существующий CSV-указатель с Google Drive. Поиск выполняется локально в памяти страницы; содержимое документов не загружается. Для чтения выбранного источника передай запрос в ChatGPT. Никакой автоматической авторизации или синхронизации.</small><label>Указатель архива<input id="archiveFile" type="file" accept=".csv,text/csv,text/plain"></label><label>Поиск<input id="archiveQuery" type="search" maxlength="300" placeholder="Например, DAKI" disabled></label><button id="archiveSearch" disabled>Найти в указателе</button><p id="archiveStatus" role="status">Указатель не загружен.</p><label>Найденные источники<select id="archiveResults" size="4" disabled></select></label><button id="archiveCopy" disabled>Копировать запрос к источнику</button><textarea id="archiveRequest" readonly aria-label="Запрос на чтение источника" hidden></textarea><button id="archiveClear">Очистить локальный указатель</button></section><section><h2>CONTINUITY-001 · Передача контекста</h2><label>Следующая задача (без секретов и персональных данных)<textarea id="task" maxlength="4000" placeholder="Что продолжить в ChatGPT"></textarea></label><button id="copy">Копировать пакет восстановления</button><button id="open">Открыть ChatGPT</button><p id="copyStatus" role="status"></p><small>Пакет передаётся вручную: вставь его в чат. Никакой автоматической отправки, фоновой синхронизации, доступа к истории чата или API. Не записывает введённые данные в хранилище.</small><textarea id="packet" readonly aria-label="Пакет восстановления"></textarea></section>
 </main><script src="./memory-bridge-001.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -94,6 +94,99 @@ function homeostasisAssessment(a){
  if(a.active_cells&&a.adaptive.mean>a.baseline.mean)return {state:"regression",fallback:true,reasons:["Очередь уступает исходному порядку по внутреннему показателю"],action:"Проверить правило сортировки до возврата к адаптивному режиму."};
  return {state:"stable",fallback:false,reasons:[],action:"Сохранить текущие правила. Польза для человека ещё требует независимой проверки."};
 }
+
+/* Read-only adapter for existing SILAN v24 exported review schema; no storage or upload. */
+function inspectReviewLog(data,index,cardMap){
+ const REVIEW_MAX=20,REVIEW_EVENTS=12;
+ const reviewStates={pending:"pending",revise:"revise",rejected:"rejected",approved_proposal:"approved_proposal"};
+ if(data?.schema!==1||!Array.isArray(data.entries)||data.entries.length>REVIEW_MAX||!data.entries.every(validReviewEntry)||new Set(data.entries.map(e=>e.id)).size!==data.entries.length)throw Error("Некорректный журнал");
+ const reviewLog=data,reviewBlocked=false;
+ function validReviewEntry(e){
+ return e&&typeof e.id==="string"&&e.id.length<=80&&typeof e.date==="string"&&Number.isFinite(Date.parse(e.date))&&typeof e.question==="string"&&e.question.length<=2000&&typeof e.answer==="string"&&e.answer.length>0&&e.answer.length<=12000&&e.packet&&typeof e.packet.selected==="string"&&e.packet.selected.length<=120&&typeof e.packet.source_revision==="string"&&Array.isArray(e.packet.cards)&&e.packet.cards.length<=5&&Array.isArray(e.packet.relations)&&e.packet.relations.length<=2&&Array.isArray(e.events)&&e.events.length<=REVIEW_EVENTS&&e.events.every(v=>v&&Object.hasOwn(reviewStates,v.state)&&v.state!=="pending"&&typeof v.note==="string"&&v.note.trim().length>0&&v.note.length<=1000&&Number.isFinite(Date.parse(v.date)));
+}
+function corpusCells(cluster){
+ if(!index)return [];
+ if(cluster===1)return index.records.map((r,i)=>({id:r.id,slot:1+i*4,title:r.title,kind:"card",card:cardMap.get(r.id)})).filter(x=>x.card);
+ if(cluster===2)return index.links.map((e,i)=>({id:"link:"+e.a+":"+e.b,slot:1+i*4,title:cardMap.get(e.a)?.title+" ↔ "+cardMap.get(e.b)?.title,kind:"link",edge:e})).filter(x=>cardMap.has(x.edge.a)&&cardMap.has(x.edge.b));
+ return [];
+}
+function lookupCell(id){return corpusCells(1).find(c=>c.id===id)||corpusCells(2).find(c=>c.id===id)||null}
+function relatedCells(cell){
+ if(!cell)return [];
+ if(cell.kind==="link")return [cell.edge.a,cell.edge.b].map(lookupCell).filter(Boolean);
+ return corpusCells(2).filter(c=>c.edge.a===cell.id||c.edge.b===cell.id);
+}
+function studyPacket(id){
+ const cell=lookupCell(id);if(!cell)return null;
+ const edges=cell.kind==="card"?relatedCells(cell).map(c=>c.edge):[cell.edge];
+ const ids=new Set(cell.kind==="card"?[cell.id]:[]);
+ for(const e of edges){ids.add(e.a);ids.add(e.b)}
+ const cards=[...ids].map(x=>cardMap.get(x)).filter(Boolean).map(c=>({id:c.id,title:c.title,text:c.text,limit:c.limit,status:c.status,source:c.source,origin:c.origin,source_revision:c.source_revision}));
+ return {selected:id,index_version:index.version,source_revision:index.source_revision,cards,relations:edges.map(e=>({a:e.a,b:e.b,kind:e.kind,source:e.source}))};
+}
+function deriveAttention(){
+ const cells=[...corpusCells(1),...corpusCells(2)],out=[];
+ for(const cell of cells){
+  const entries=reviewBlocked?[]:reviewLog.entries.filter(e=>e.packet.selected===cell.id);
+  const counts={pending:0,revise:0,rejected:0,approved_proposal:0};
+  let historical=0;const current=studyPacket(cell.id);
+  for(const e of entries){
+   if(!current||JSON.stringify(e.packet)!==JSON.stringify(current)){historical++;continue}
+   counts[e.events.at(-1)?.state||"pending"]++;
+  }
+  const active=counts.pending+counts.revise,untested=cell.kind==="card"&&cell.card.status==="untested_hypothesis";
+  const dependencies=relatedCells(cell).map(c=>c.id);
+  // Deterministic lexicographic priority. Activity cannot create a truth score.
+  const priority=active>0?0:historical>0?1:untested?2:entries.length===0?3:4;
+  out.push({id:cell.id,title:cell.title,kind:cell.kind,status:cell.kind==="card"?cell.card.status:"indexed_relation",counts,active,historical,untested,dependencies,priority,entries:entries.length,unavailable:reviewBlocked});
+ }
+ return out.sort((a,b)=>a.priority-b.priority||b.active-a.active||a.id.localeCompare(b.id));
+}
+function auditAttention(rows=attentionIndex,entries=reviewLog.entries,blocked=reviewBlocked){
+ if(blocked||!index)return {available:false,reason:"История или корпус недоступны."};
+ const original=[...corpusCells(1),...corpusCells(2)].map(c=>c.id),ids=new Set(original);
+ const orphan=entries.filter(e=>!ids.has(e.packet.selected)).map(e=>e.id);
+ const indexed=new Set(rows.map(a=>a.id));
+ const missing=original.filter(id=>!indexed.has(id));
+ const duplicate=rows.length-indexed.size;
+ const expected=entries.length-orphan.length,represented=rows.reduce((n,a)=>n+a.entries,0);
+ const discrepancies=[],targets=new Set();
+ for(const id of original){
+  const cell=lookupCell(id),packet=studyPacket(id),related=entries.filter(e=>e.packet.selected===id);
+  const counts={pending:0,revise:0,rejected:0,approved_proposal:0};let historical=0;
+  for(const e of related){if(!packet||JSON.stringify(e.packet)!==JSON.stringify(packet)){historical++;continue}counts[e.events.at(-1)?.state||"pending"]++}
+  const active=counts.pending+counts.revise;if(active)targets.add(id);
+  const row=rows.find(a=>a.id===id),untested=cell.kind==="card"&&cell.card.status==="untested_hypothesis",status=cell.kind==="card"?cell.card.status:"indexed_relation";
+  if(!row||row.entries!==related.length||row.active!==active||row.historical!==historical||row.status!==status||row.untested!==untested||Object.keys(counts).some(k=>row.counts?.[k]!==counts[k]))discrepancies.push(id);
+ }
+ const metric=order=>{
+  const ranks=order.map((id,i)=>targets.has(id)?i+1:0).filter(Boolean);
+  return {first:ranks.length?Math.min(...ranks):null,mean:ranks.length?ranks.reduce((a,b)=>a+b,0)/ranks.length:null,top3:ranks.filter(n=>n<=3).length};
+ };
+ const baseline=metric(original),adaptive=metric(rows.map(a=>a.id));
+ return {available:true,version:"0.1",corpus_revision:index.source_revision,cells:original.length,entries:entries.length,represented,expected,orphan,missing,duplicate,unexpected:rows.filter(a=>!ids.has(a.id)).map(a=>a.id),active_cells:targets.size,discrepancies,baseline,adaptive,comparison:"internal workflow proxy; no independent user effectiveness evidence"};
+}
+ const attentionIndex=deriveAttention(),audit=auditAttention(attentionIndex);
+ return {audit,homeostasis:homeostasisAssessment(audit),attention:attentionIndex.map(a=>({id:a.id,title:a.title,active:a.active,historical:a.historical,untested:a.untested}))};
+}
+let reviewAuditState="unavailable",reviewImportSerial=0;
+function showReviewState(report){
+ reviewAuditState=report?.homeostasis.state||"unavailable";
+ $("metaReviewStatus").textContent=report?"Журнал: "+report.audit.entries+" записей · "+(report.homeostasis.fallback?"нейтральный режим: "+report.homeostasis.reasons.join("; "):"структурная диагностика пройдена")+" · научная истинность не оценивалась.":"Метааудит журнала SILAN: недоступен. Нужен исходный JSON.";
+ const dest=$("reviewSummary");dest.replaceChildren();
+ if(report)for(const a of report.attention){const p=document.createElement("p");p.textContent=a.title+" · к проверке: "+a.active+" · прежний контекст: "+a.historical+(a.untested?" · гипотеза":"");dest.append(p)}
+}
+$("reviewFile").onchange=async e=>{
+ const token=++reviewImportSerial;showReviewState(null);const f=e.target.files?.[0];if(!f)return;
+ try{
+ if(f.size>900000)throw Error("Размер журнала превышен");const data=JSON.parse(await f.text());
+ const res=await fetch("../memory/index.json",{credentials:"omit",cache:"no-cache"});if(!res.ok)throw Error("Индекс недоступен");const index=await res.json();validateSearchRecords(index);validateKnowledgeEdges(index);
+ const cardMap=new Map();for(const r of index.records){const x=await fetch("../memory/cards/"+r.id+".json",{credentials:"omit",cache:"no-cache"});if(!x.ok)throw Error("Карточка недоступна");const c=await x.json();if(c.schema!=="polymat-memory-card/1"||c.id!==r.id||c.status!==r.status||c.source_revision!==index.source_revision||!["title","text","limit","status","source","origin"].every(k=>typeof c[k]==="string"))throw Error("Несогласованная карточка");cardMap.set(c.id,c)}
+ const report=inspectReviewLog(data,index,cardMap);if(token!==reviewImportSerial)return;showReviewState(report);
+ }catch(err){if(token!==reviewImportSerial)return;showReviewState(null);$("metaReviewStatus").textContent="Журнал не принят: "+err.message+"; данные не изменены."}
+};
+$("reviewClear").onclick=()=>{reviewImportSerial++;$("reviewFile").value="";showReviewState(null)};
+
 let regulatorReport={state:"not_run",fallback:true,reasons:[]};
 function auditQueryMatches(rows,q,matches){
  const expected=matchKnowledge(rows,q),expectedIds=expected.map(x=>x.id),actual=matches.map(x=>x.id);
@@ -106,7 +199,7 @@ function auditQueryMatches(rows,q,matches){
 function showRegulator(report){
  regulatorReport=report;
  $("regulatorStatus").textContent=report.state==="stable"?"Структурная проверка поиска пройдена. Приоритет — релевантность ключевых слов, не истинность.":report.state==="degraded"?"Активация остановлена: "+report.reasons.join("; "):"Активация не проверена.";
- const h=homeostasisAssessment(null);$("metaReviewStatus").textContent="Метааудит журнала SILAN: "+h.reasons.join("; ")+"; журнал не подключён к этой странице.";
+
 }
 
 function clearQueryMatches(){queryMatches=[];$("queryResults").replaceChildren();showRegulator({state:"not_run",fallback:true,reasons:[]})}
@@ -171,7 +264,7 @@ for(const e of knowledgeEdges){if(selectedCell&&e.a!==selectedCell&&e.b!==select
 for(let i=0;i<N;i++){const p=P[i],depth=Math.max(0,Math.min(1,(p[2]+1)/2)),spark=i%47===0,active=activeOp>=0&&Math.floor(i/160)===activeOp;const bound=selectedCell!==null&&pilotNodes[selectedCell]===i,matched=queryMatches.some(m=>pilotNodes[m.id]===i);ctx.fillStyle=bound?'#ffffff':matched?'#ffc86b':active?'#ffc86b':spark?'#e1fff9':'rgba(34,220,192,'+(.22+depth*.62)+')';ctx.beginPath();ctx.arc(p[0],p[1],bound?4:matched?3:active?1.9:spark?1.85:.7+depth*.9,0,Math.PI*2);ctx.fill()}
 const r=w*.065*(1+.12*beat),g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*2.6);g.addColorStop(0,'rgba(161,255,234,.85)');g.addColorStop(.35,'rgba(26,242,196,.48)');g.addColorStop(1,'rgba(0,224,190,0)');ctx.fillStyle=g;ctx.fillRect(cx-r*3,cy-r*3,r*6,r*6);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#6bf8db';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#effffb';ctx.font='bold '+w*.039+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('DAKI',cx,cy);$('readout').textContent=names[mix>.5?next:k]+' · ♡ '+bpm+' BPM';requestAnimationFrame(render)}
 requestAnimationFrame(render);
-function packet(){return JSON.stringify({schema:"polymat.handoff.v1",canon:"CONTINUITY-001",visual:"DAKI EVOLUTION VER-001",nodes:960,forms:names,mode,bpm_synthetic:bpm,zoom,cycle_seconds:8,operation_manual:operationOrigin==="manual"&&activeOp>=0?ops[activeOp][0]:null,operation_origin:operationOrigin,public_cell_read:selectedCell,public_query_matches:queryMatches.map(m=>m.id),query_integrity:regulatorReport.state,review_meta:"unavailable",archive_index_count:archiveRows.length,archive_metadata_matches_displayed:archiveHits.length,public_edges_state:edgeState,public_edges_count:knowledgeEdges.length,rotation:{ax,ay},silan:"https://github.com/magomedkamilmagomedov-boop/Polymath/blob/main/daki-trial/silan.html",task:$('task').value,instructions:"Восстанови существующий контекст через доступные разрешённые источники, проверь версии, не заменяй эталон. Пакет пользовательский, не подтверждение состояния модели."},null,2)}
+function packet(){return JSON.stringify({schema:"polymat.handoff.v1",canon:"CONTINUITY-001",visual:"DAKI EVOLUTION VER-001",nodes:960,forms:names,mode,bpm_synthetic:bpm,zoom,cycle_seconds:8,operation_manual:operationOrigin==="manual"&&activeOp>=0?ops[activeOp][0]:null,operation_origin:operationOrigin,public_cell_read:selectedCell,public_query_matches:queryMatches.map(m=>m.id),query_integrity:regulatorReport.state,review_meta:reviewAuditState,archive_index_count:archiveRows.length,archive_metadata_matches_displayed:archiveHits.length,public_edges_state:edgeState,public_edges_count:knowledgeEdges.length,rotation:{ax,ay},silan:"https://github.com/magomedkamilmagomedov-boop/Polymath/blob/main/daki-trial/silan.html",task:$('task').value,instructions:"Восстанови существующий контекст через доступные разрешённые источники, проверь версии, не заменяй эталон. Пакет пользовательский, не подтверждение состояния модели."},null,2)}
 $('copy').onclick=async()=>{const p=packet();$('packet').value=p;try{await navigator.clipboard.writeText(p);$('copyStatus').textContent='Пакет скопирован. Вставь в ChatGPT.'}catch{$('packet').focus();$('packet').select();$('copyStatus').textContent='Автокопирование недоступно. Скопируй выделенный текст вручную.'}};
 $('open').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener,noreferrer');
 </script></body></html>
