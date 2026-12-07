@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POLYMAT · DAKI EVOLUTION · VER-001</title>
+<style>body{margin:0;background:#030811;color:#c3dfec;font:16px system-ui}main{max-width:640px;margin:auto;padding:16px}h1{text-align:center;letter-spacing:7px;font-size:16px}canvas{width:100%;aspect-ratio:1;display:block;touch-action:none}#readout{text-align:center;letter-spacing:3px}label,select,input,textarea,button{display:block;width:100%;box-sizing:border-box;margin:10px 0}textarea{min-height:110px}button,select,textarea{font:inherit;padding:10px}a{color:#6bf8db}small{display:block;line-height:1.6}section{border-top:1px solid #24404c;margin-top:24px;padding-top:12px}</style></head>
+<body><main><h1>POLYMAT</h1><canvas id="core" aria-label="DAKI: 960 пространственных узлов"></canvas><p id="readout">СФЕРА · ♡ 127 BPM</p>
+<label>Форма<select id="mode"><option value="auto">Автоматический морфинг</option><option value="0">Сфера</option><option value="1">Кристалл</option><option value="2">Резонанс</option><option value="3">Тор</option><option value="4">Микроструктура</option></select></label>
+<label>Пульс <output id="bpmout">127 BPM</output><input id="bpm" type="range" min="30" max="180" value="127"></label>
+<label>Масштаб <output id="zoomout">1.0×</output><input id="zoom" type="range" min=".5" max="3" step=".1" value="1"></label>
+<a href="./silan.html">Открыть исходный SILAN с микрофоном</a>
+<small>Переносимая реконструкция одобренного 07.12.2026 компонента чата. Не оригинальный код более раннего диалога. Пульс синтетический; нет биометрии, микрофона и подключения к модели в этом файле.</small>
+<section><h2>CONTINUITY-001 · Передача контекста</h2><label>Следующая задача (без секретов и персональных данных)<textarea id="task" maxlength="4000" placeholder="Что продолжить в ChatGPT"></textarea></label><button id="copy">Копировать пакет восстановления</button><button id="open">Открыть ChatGPT</button><p id="copyStatus" role="status"></p><small>Пакет передаётся вручную: вставь его в чат. Никакой автоматической отправки, фоновой синхронизации, доступа к истории чата или API. Не записывает введённые данные в хранилище.</small><textarea id="packet" readonly aria-label="Пакет восстановления"></textarea></section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=$('core'),ctx=canvas.getContext('2d'),N=960,points=[],links=[];
+const names=['СФЕРА','КРИСТАЛЛ','РЕЗОНАНС','ТОР','МИКРОСТРУКТУРА'];
+let bpm=127,zoom=1,mode='auto',ax=.18,ay=.1,drag=false,lastX=0,lastY=0;
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,a=i*2.399963229728653,r=Math.sqrt(1-y*y);points.push([r*Math.cos(a),y,r*Math.sin(a),a]);}
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=points[i],b=points[j];if((a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2<.0245)links.push([i,j]);}
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;ay+=(e.clientX-lastX)*.009;ax+=(e.clientY-lastY)*.009;lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+$('bpm').oninput=e=>{bpm=Number(e.target.value);$('bpmout').value=bpm+' BPM'};
+$('zoom').oninput=e=>{zoom=Number(e.target.value);$('zoomout').value=zoom.toFixed(1)+'×'};
+$('mode').onchange=e=>mode=e.target.value;
+function geometry(p,k,t){let [x,y,z,a]=p;if(k===1){const q=1.38/(Math.abs(x)+Math.abs(y)+Math.abs(z));return [x*q,y*q,z*q]}if(k===2){const q=1+.22*Math.sin(y*12+t*1.6)*Math.cos(a*3);return [x*q,y*q,z*q]}if(k===3){const u=Math.atan2(z,x),v=Math.PI*y,r=.73+.31*Math.cos(v);return [r*Math.cos(u),.31*Math.sin(v),r*Math.sin(u)]}if(k===4){const q=.65+.35*Math.sin(a*7+y*13)**2;return [x*q+.09*Math.sin(a*11),y*q,z*q+.09*Math.cos(a*11)]}return [x,y,z]}
+let start=0,last=0;
+function render(ms){if(!start)start=ms;const t=(ms-start)/1000,dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;const w=canvas.clientWidth;if(w<1){requestAnimationFrame(render);return}const dpr=Math.min(window.devicePixelRatio||1,2),size=Math.round(w*dpr);if(canvas.width!==size||canvas.height!==size){canvas.width=size;canvas.height=size}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,w);if(!drag)ay+=dt*.15;
+const phase=(t*bpm/60)%1,beat=Math.exp(-Math.pow((phase-.12)/.07,2))+.55*Math.exp(-Math.pow((phase-.36)/.095,2)),cycle=t/8,k=mode==='auto'?Math.floor(cycle)%5:Number(mode),next=mode==='auto'?(k+1)%5:k;let mix=mode==='auto'?Math.max(0,Math.min(1,((cycle%1)-.5)*2)):0;mix=mix*mix*(3-2*mix);
+const R=w*.373*zoom*(1+.042*beat),cx=w/2,cy=w/2,halo=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.2);halo.addColorStop(0,'rgba(0,221,192,.14)');halo.addColorStop(1,'rgba(0,221,192,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,w,w);
+const P=points.map(p=>{const a=geometry(p,k,t),b=geometry(p,next,t);let x=a[0]+(b[0]-a[0])*mix,y=a[1]+(b[1]-a[1])*mix,z=a[2]+(b[2]-a[2])*mix;const X=x*Math.cos(ay)+z*Math.sin(ay),Z=-x*Math.sin(ay)+z*Math.cos(ay),Y=y*Math.cos(ax)-Z*Math.sin(ax),depth=y*Math.sin(ax)+Z*Math.cos(ax),q=4.8/(4.8-depth);return [cx+R*X*q,cy+R*Y*q,depth]});
+for(let i=0;i<4;i++){ctx.save();ctx.translate(cx,cy);ctx.rotate(i*.79+t*.045);ctx.strokeStyle='rgba(25,210,193,.15)';ctx.lineWidth=.85;ctx.beginPath();ctx.ellipse(0,0,R*1.13,R*.46,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
+ctx.lineWidth=.55;for(const [i,j] of links){const a=P[i],b=P[j],opacity=.06+.20*Math.max(0,(a[2]+b[2]+2)/4);ctx.strokeStyle='rgba(25,214,195,'+opacity+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+for(let i=0;i<N;i++){const p=P[i],depth=Math.max(0,Math.min(1,(p[2]+1)/2)),spark=i%47===0;ctx.fillStyle=spark?'#e1fff9':'rgba(34,220,192,'+(.22+depth*.62)+')';ctx.beginPath();ctx.arc(p[0],p[1],spark?1.85:.7+depth*.9,0,Math.PI*2);ctx.fill()}
+const r=w*.065*(1+.12*beat),g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*2.6);g.addColorStop(0,'rgba(161,255,234,.85)');g.addColorStop(.35,'rgba(26,242,196,.48)');g.addColorStop(1,'rgba(0,224,190,0)');ctx.fillStyle=g;ctx.fillRect(cx-r*3,cy-r*3,r*6,r*6);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#6bf8db';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#effffb';ctx.font='bold '+w*.039+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('DAKI',cx,cy);$('readout').textContent=names[mix>.5?next:k]+' · ♡ '+bpm+' BPM';requestAnimationFrame(render)}
+requestAnimationFrame(render);
+function packet(){return JSON.stringify({schema:"polymat.handoff.v1",canon:"CONTINUITY-001",visual:"DAKI EVOLUTION VER-001",nodes:960,forms:names,mode,bpm_synthetic:bpm,zoom,cycle_seconds:8,rotation:{ax,ay},silan:"https://github.com/magomedkamilmagomedov-boop/Polymath/blob/main/daki-trial/silan.html",task:$('task').value,instructions:"Восстанови существующий контекст через доступные разрешённые источники, проверь версии, не заменяй эталон. Пакет пользовательский, не подтверждение состояния модели."},null,2)}
+$('copy').onclick=async()=>{const p=packet();$('packet').value=p;try{await navigator.clipboard.writeText(p);$('copyStatus').textContent='Пакет скопирован. Вставь в ChatGPT.'}catch{$('packet').focus();$('packet').select();$('copyStatus').textContent='Автокопирование недоступно. Скопируй выделенный текст вручную.'}};
+$('open').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener,noreferrer');
+</script></body></html>
