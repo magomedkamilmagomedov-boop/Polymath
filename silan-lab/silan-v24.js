@@ -92,11 +92,31 @@ function drawInner(project,origin,R,elapsed,pulse){
  const tip=project(rotateInner({x:.38,y:.18,z:.23},innerAngles[0],innerAngles[1],innerAngles[2]));
  segment(origin,tip,"255,218,153",.78,1.35);bead(tip,2.4,"255,235,185",.95);
 }
+// Candidate: morph only the decorative shell; semantic nodes and hit geometry remain unchanged.
+function dakiShellForm(p,k,t,amp){
+ const {x,y,z}=p,a=Math.atan2(z,x);
+ if(k===1){const f=1.35/Math.max(1e-9,Math.abs(x)+Math.abs(y)+Math.abs(z));return {x:x*f,y:y*f,z:z*f}}
+ if(k===2){const f=1+(.22+.12*amp)*Math.sin(5*a+7*y-2*t);return{x:x*f,y:y*1.17,z:z*f}}
+ if(k===3){const b=(y+1)*Math.PI*2,r=.79+.31*Math.cos(b);return{x:r*Math.cos(a),y:.44*Math.sin(b),z:r*Math.sin(a)}}
+ if(k===4){const f=.87+.24*Math.cos(8*a)*Math.cos(8*y);return{x:x*f,y:y*f,z:z*f}}
+ return p
+}
+function dakiShellBlend(p,weights,t,amp){let x=0,y=0,z=0;for(let k=0;k<5;k++){const f=dakiShellForm(p,k,t,amp),v=weights[k];x+=f.x*v;y+=f.y*v;z+=f.z*v}return{x,y,z}}
+function dakiShellStep(weights,target,dt){const ease=1-Math.exp(-1.7*Math.max(0,Math.min(.12,dt)));return weights.map((v,i)=>v+((i===target?1:0)-v)*ease)}
+let dakiShellWeights=[1,0,0,0,0],dakiShellVoice=false;
+function dakiShellProjection(project){
+ const active=awake&&motionEnabled()&&focusCluster<0&&depth===1;
+ if(!active)dakiShellVoice=false;else if(micAmp>.14)dakiShellVoice=true;else if(micAmp<.07)dakiShellVoice=false;
+ const target=active?(dakiShellVoice?2:Math.floor(motionClock/7)%5):0;
+ if(active||focusCluster>=0||!awake)dakiShellWeights=dakiShellStep(dakiShellWeights,target,visualDt);
+ if(reduced&&!motionEnabled())dakiShellWeights=[1,0,0,0,0];
+ return points.map(p=>project(dakiShellBlend(p,dakiShellWeights,motionClock,micAmp)));
+}
 function drawNetwork(R,x,y,elapsed,pulse){
 const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll),focus=focusCluster<0?null:clusters[focusCluster],target=focus&&depth>1?focus.axis:[0,0,0],wanted=focus&&depth>1?(depth===2?2.45:3.75):1;
 const ease=reduced&&!motionEnabled()?1:1-Math.exp(-visualDt/.23);sceneZoom+=(wanted-sceneZoom)*ease;for(let i=0;i<3;i++)sceneOffset[i]+=(target[i]-sceneOffset[i])*ease;const offset=sceneOffset;
 function project(p){const a=p.x-offset[0],b=p.y-offset[1],c=p.z-offset[2],X=a*ca-c*sa,Z=a*sa+c*ca,Y=b*ct-Z*st,z=b*st+Z*ct,scale=3.8/Math.max(2,3.8-z);return{x:x+(X*cr-Y*sr)*R*scale*sceneZoom,y:y+(X*sr+Y*cr)*R*scale*sceneZoom,z,scale}}
-const origin=project({x:0,y:0,z:0});centerHit=origin;if(avatarMode==='vitruvian')drawAvatar(R,origin,visualDt);const projected=points.map(project);
+const origin=project({x:0,y:0,z:0});centerHit=origin;if(avatarMode==='vitruvian')drawAvatar(R,origin,visualDt);const projected=dakiShellProjection(project);
 ctx.lineWidth=.55;
 for(const [i,j] of edges)spatialLink(projected[i],projected[j],"82,171,228",focus&&depth>1?.035:.09+energy*.06,.55);
 for(const p of projected)bead(p,.55+depthLight(p.z)*.65,"149,219,255",(focus&&depth>1?.12:.35)*(.55+.6*depthLight(p.z)));
