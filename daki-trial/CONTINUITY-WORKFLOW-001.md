@@ -12,6 +12,8 @@ Scope: all POLYMAT work and dialogue transitions, not only SILAN.
 7. At dialogue transitions, restore these records and the approved visual baseline before creating any replacement. Do not assume complete automatic synchronization or access.
 8. User-facing default: perform routine checks without verbose narration or repeated technical tables. Report only meaningful outcomes, material uncertainty, blockers, decisions requiring approval and links when useful. Supply technical details on request. Do not hide failures, security implications or actual limitations.
 
+9. In user-facing iterations about DAKI, render the approved interactive sphere in the dialogue when requested or when continuing core development; prefer VER-001 geometry, preserve known settings, and do not replace it with a static picture. State if rendering is unavailable. The in-chat view is not a live synchronization channel.
+
 ## DAKI baseline
 Preserve approved interactive chat reconstruction VER-001 (960 nodes, five forms, automatic morphing, double synthetic pulse, manual rotation and zoom) and the existing SILAN separately. The review prototype and memory bridge are not evidence of live model integration. Prefer existing candidate implementations over new standalone spheres. The saved version inventory is the starting point for comparative validation.
 
