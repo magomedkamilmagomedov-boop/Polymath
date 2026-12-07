@@ -15,7 +15,7 @@
   "evidence": "Повторное чтение VER-001 из GitHub",
   "reference": "https://github.com/magomedkamilmagomedov-boop/Polymath/blob/review/daki-continuity-001/daki-trial/daki-evolution-ver001.html",
   "limitations": "Не тест исполнения в браузере"
-}</pre></details></section><section><h2>Пилотные ячейки знаний</h2><small>Пять существующих публичных карточек, отдельные от геометрии. Номера узлов — технические адреса, не научная классификация. Источники и статусы карточек показываются без изменения; они не являются новой проверкой утверждений.</small><label>Тематический запрос<input id="knowledgeQuery" type="search" maxlength="500" placeholder="Например, генетика и синдром Бругада"></label><button id="runKnowledgeQuery">Активировать знания по запросу</button><p id="queryStatus" role="status">Поиск по пяти публичным карточкам.</p><div id="queryResults"></div><p id="regulatorStatus" role="status">Активация не проверена.</p><p id="metaReviewStatus">Метааудит журнала SILAN недоступен.</p><details><summary>Метааудит существующего журнала</summary><small>Явный локальный импорт JSON SILAN (schema 1). Исходный журнал не меняется, содержимое не отправляется и не сохраняется. Показаны только агрегаты.</small><input type="file" id="reviewFile" accept=".json,application/json"><button id="reviewClear">Очистить импорт</button><div id="reviewSummary"></div></details><p id="unifiedArchiveStatus" role="status">Google Drive: состояние указателя не проверено.</p><label>Ячейка<select id="knowledgeCell"><option value="">Не выбрана</option><option value="MED-001">MED-001</option><option value="BIO-001">BIO-001</option><option value="MED-002">MED-002</option><option value="TEC-001">TEC-001</option><option value="RES-001">RES-001</option></select></label><p id="cellStatus" role="status">Карточка не прочитана.</p><h3 id="cellTitle"></h3><p id="cellText"></p><p id="cellLimit"></p><p id="cellSource"></p><p id="cellOrigin"></p><p id="cellRevision"></p><p id="cellStatusDetail"></p><button id="loadEdges">Показать связи из публичного индекса</button><p id="edgeStatus" role="status">Индекс связей не прочитан.</p><ul id="edgeList"></ul></section><section id="archive"><h2>MEMORY BRIDGE 001 · Архив</h2><small>Загрузи существующий CSV-указатель с Google Drive. Поиск выполняется локально в памяти страницы; содержимое документов не загружается. Для чтения выбранного источника передай запрос в ChatGPT. Никакой автоматической авторизации или синхронизации.</small><label>Указатель архива<input id="archiveFile" type="file" accept=".csv,text/csv,text/plain"></label><label>Поиск<input id="archiveQuery" type="search" maxlength="300" placeholder="Например, DAKI" disabled></label><button id="archiveSearch" disabled>Найти в указателе</button><p id="archiveStatus" role="status">Указатель не загружен.</p><label>Найденные источники<select id="archiveResults" size="4" disabled></select></label><button id="archiveCopy" disabled>Копировать запрос к источнику</button><textarea id="archiveRequest" readonly aria-label="Запрос на чтение источника" hidden></textarea><button id="archiveClear">Очистить локальный указатель</button></section><section><h2>CONTINUITY-001 · Передача контекста</h2><label>Следующая задача (без секретов и персональных данных)<textarea id="task" maxlength="4000" placeholder="Что продолжить в ChatGPT"></textarea></label><button id="copy">Копировать пакет восстановления</button><button id="open">Открыть ChatGPT</button><p id="copyStatus" role="status"></p><small>Пакет передаётся вручную: вставь его в чат. Никакой автоматической отправки, фоновой синхронизации, доступа к истории чата или API. Не записывает введённые данные в хранилище.</small><textarea id="packet" readonly aria-label="Пакет восстановления"></textarea></section>
+}</pre></details></section><section><h2>Пилотные ячейки знаний</h2><small>Пять существующих публичных карточек, отдельные от геометрии. Номера узлов — технические адреса, не научная классификация. Источники и статусы карточек показываются без изменения; они не являются новой проверкой утверждений.</small><label>Тематический запрос<input id="knowledgeQuery" type="search" maxlength="500" placeholder="Например, генетика и синдром Бругада"></label><button id="runKnowledgeQuery">Активировать знания по запросу</button><p id="queryStatus" role="status">Поиск по пяти публичным карточкам.</p><div id="queryResults"></div><p id="regulatorStatus" role="status">Активация не проверена.</p><p id="metaReviewStatus">Метааудит журнала SILAN недоступен.</p><details><summary>Метааудит существующего журнала</summary><small>Явный локальный импорт JSON SILAN (schema 1). Исходный журнал не меняется, содержимое не отправляется и не сохраняется. Показаны только агрегаты.</small><input type="file" id="reviewFile" accept=".json,application/json"><button id="reviewClear">Очистить импорт</button><div id="reviewSummary"></div></details><p id="unifiedArchiveStatus" role="status">Google Drive: состояние указателя не проверено.</p><label>Ячейка<select id="knowledgeCell"><option value="">Не выбрана</option><option value="MED-001">MED-001</option><option value="BIO-001">BIO-001</option><option value="MED-002">MED-002</option><option value="TEC-001">TEC-001</option><option value="RES-001">RES-001</option></select></label><p id="cellStatus" role="status">Карточка не прочитана.</p><h3 id="cellTitle"></h3><p id="cellText"></p><p id="cellLimit"></p><p id="cellSource"></p><p id="cellOrigin"></p><p id="cellRevision"></p><p id="cellStatusDetail"></p><button id="loadEdges">Показать связи из публичного индекса</button><p id="edgeStatus" role="status">Индекс связей не прочитан.</p><ul id="edgeList"></ul><details><summary>Исследовательский цикл</summary><small>Пакет публичных карточек фиксирует исходный контекст. Внешний ответ не считается проверенным знанием. Черновик журнала создаётся отдельно, не заменяет импортированный журнал и не сохраняется автоматически. Не вводи приватные данные на публичной странице.</small><label>Вопрос<textarea id="studyQuestion" maxlength="2000"></textarea></label><button id="studyPrepare">Подготовить запрос по выбранной ячейке</button><textarea id="studyContext" readonly aria-label="Контекст исследования"></textarea><label>Внешний ответ<textarea id="studyAnswer" maxlength="12000"></textarea></label><button id="studyDraft">Сформировать черновик к проверке</button><textarea id="studyDraftOut" readonly aria-label="Черновик журнала JSON"></textarea><p id="studyStatus" role="status">Исследование не подготовлено.</p><button id="studyClear">Очистить черновик</button></details></section><section id="archive"><h2>MEMORY BRIDGE 001 · Архив</h2><small>Загрузи существующий CSV-указатель с Google Drive. Поиск выполняется локально в памяти страницы; содержимое документов не загружается. Для чтения выбранного источника передай запрос в ChatGPT. Никакой автоматической авторизации или синхронизации.</small><label>Указатель архива<input id="archiveFile" type="file" accept=".csv,text/csv,text/plain"></label><label>Поиск<input id="archiveQuery" type="search" maxlength="300" placeholder="Например, DAKI" disabled></label><button id="archiveSearch" disabled>Найти в указателе</button><p id="archiveStatus" role="status">Указатель не загружен.</p><label>Найденные источники<select id="archiveResults" size="4" disabled></select></label><button id="archiveCopy" disabled>Копировать запрос к источнику</button><textarea id="archiveRequest" readonly aria-label="Запрос на чтение источника" hidden></textarea><button id="archiveClear">Очистить локальный указатель</button></section><section><h2>CONTINUITY-001 · Передача контекста</h2><label>Следующая задача (без секретов и персональных данных)<textarea id="task" maxlength="4000" placeholder="Что продолжить в ChatGPT"></textarea></label><button id="copy">Копировать пакет восстановления</button><button id="open">Открыть ChatGPT</button><p id="copyStatus" role="status"></p><small>Пакет передаётся вручную: вставь его в чат. Никакой автоматической отправки, фоновой синхронизации, доступа к истории чата или API. Не записывает введённые данные в хранилище.</small><textarea id="packet" readonly aria-label="Пакет восстановления"></textarea></section>
 </main><script src="./memory-bridge-001.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -96,7 +96,7 @@ function homeostasisAssessment(a){
 }
 
 /* Read-only adapter for existing SILAN v24 exported review schema; no storage or upload. */
-function inspectReviewLog(data,index,cardMap){
+function inspectReviewLog(data,index,cardMap,selectedForStudy=null){
  const REVIEW_MAX=20,REVIEW_EVENTS=12;
  const reviewStates={pending:"pending",revise:"revise",rejected:"rejected",approved_proposal:"approved_proposal"};
  if(data?.schema!==1||!Array.isArray(data.entries)||data.entries.length>REVIEW_MAX||!data.entries.every(validReviewEntry)||new Set(data.entries.map(e=>e.id)).size!==data.entries.length)throw Error("Некорректный журнал");
@@ -167,7 +167,7 @@ function auditAttention(rows=attentionIndex,entries=reviewLog.entries,blocked=re
  return {available:true,version:"0.1",corpus_revision:index.source_revision,cells:original.length,entries:entries.length,represented,expected,orphan,missing,duplicate,unexpected:rows.filter(a=>!ids.has(a.id)).map(a=>a.id),active_cells:targets.size,discrepancies,baseline,adaptive,comparison:"internal workflow proxy; no independent user effectiveness evidence"};
 }
  const attentionIndex=deriveAttention(),audit=auditAttention(attentionIndex);
- return {audit,homeostasis:homeostasisAssessment(audit),attention:attentionIndex.map(a=>({id:a.id,title:a.title,active:a.active,historical:a.historical,untested:a.untested}))};
+ return {packet:selectedForStudy?studyPacket(selectedForStudy):null,audit,homeostasis:homeostasisAssessment(audit),attention:attentionIndex.map(a=>({id:a.id,title:a.title,active:a.active,historical:a.historical,untested:a.untested}))};
 }
 let reviewAuditState="unavailable",reviewImportSerial=0;
 function showReviewState(report){
@@ -186,6 +186,34 @@ $("reviewFile").onchange=async e=>{
  }catch(err){if(token!==reviewImportSerial)return;showReviewState(null);$("metaReviewStatus").textContent="Журнал не принят: "+err.message+"; данные не изменены."}
 };
 $("reviewClear").onclick=()=>{reviewImportSerial++;$("reviewFile").value="";showReviewState(null)};
+
+
+let preparedStudy=null,studySerial=0;
+function resetStudy(){studySerial++;preparedStudy=null;$("studyContext").value="";$("studyAnswer").value="";$("studyDraftOut").value="";$("studyStatus").textContent="Исследование не подготовлено."}
+$("studyQuestion").oninput=resetStudy;
+$("studyAnswer").oninput=()=>{$("studyDraftOut").value=""};
+$("studyClear").onclick=()=>{$("studyQuestion").value="";resetStudy()};
+async function loadStudyCorpus(){
+ const res=await fetch("../memory/index.json",{credentials:"omit",cache:"no-cache"});if(!res.ok)throw Error("Индекс недоступен");const index=await res.json();validateSearchRecords(index);validateKnowledgeEdges(index);
+ const cardMap=new Map();for(const r of index.records){const x=await fetch("../memory/cards/"+r.id+".json",{credentials:"omit",cache:"no-cache"});if(!x.ok)throw Error("Карточка недоступна");const c=await x.json();if(c.schema!=="polymat-memory-card/1"||c.id!==r.id||c.status!==r.status||c.source_revision!==index.source_revision||!["title","text","limit","status","source","origin"].every(k=>typeof c[k]==="string"))throw Error("Несогласованная карточка");cardMap.set(c.id,c)}
+ return {index,cardMap};
+}
+$("studyPrepare").onclick=async()=>{
+ resetStudy();const token=studySerial,id=selectedCell,q=$("studyQuestion").value.trim();
+ if(!id||!q||q.length>2000){$("studyStatus").textContent="Выбери прочитанную ячейку и введи вопрос.";return}
+ try{const {index,cardMap}=await loadStudyCorpus();if(token!==studySerial||selectedCell!==id)return;const packet=inspectReviewLog({schema:1,entries:[]},index,cardMap,id).packet;if(!packet)throw Error("Ячейка недоступна");preparedStudy={question:q,packet};
+ $("studyContext").value=JSON.stringify({question:q,context:packet,instruction:"Раздели установленные сведения, гипотезы и ограничения. Проверь источники. Ответ является предложением к проверке, не изменяет канон."},null,2);$("studyStatus").textContent="Контекст зафиксирован; передай запрос в ChatGPT вручную.";
+ }catch(e){if(token===studySerial)$("studyStatus").textContent="Не подготовлено: "+e.message}
+};
+function buildPendingReview(study,answer,date,id){
+ if(!study||typeof answer!=="string"||!answer.trim()||answer.length>12000||!Number.isFinite(Date.parse(date))||typeof id!=="string"||!id||id.length>80)throw Error("Нужны контекст и внешний ответ");
+ return {schema:1,entries:[{id,date,question:study.question,answer,packet:study.packet,events:[]}]};
+}
+$("studyDraft").onclick=()=>{
+ $("studyDraftOut").value="";
+ try{if(preparedStudy?.packet.selected!==selectedCell)throw Error("Контекст изменился; подготовь запрос заново");const date=new Date().toISOString(),id="R-DRAFT-"+date;const draft=buildPendingReview(preparedStudy,$("studyAnswer").value,date,id);$("studyDraftOut").value=JSON.stringify(draft,null,2);$("studyStatus").textContent="Отдельный черновик JSON: ожидает проверки. Скопируй или сохрани вручную; исходный журнал не изменён."}
+ catch(e){$("studyStatus").textContent="Черновик не создан: "+e.message}
+};
 
 let regulatorReport={state:"not_run",fallback:true,reasons:[]};
 function auditQueryMatches(rows,q,matches){
@@ -239,7 +267,7 @@ $('loadEdges').onclick=loadKnowledgeEdges;
 
 $('knowledgeCell').onchange=async e=>{
  const token=++cellSerial,id=e.target.value;
- selectedCell=null;renderKnowledgeEdges();for(const k of ["cellTitle","cellText","cellLimit","cellSource","cellOrigin","cellRevision","cellStatusDetail"])$(k).textContent="";
+ selectedCell=null;resetStudy();renderKnowledgeEdges();for(const k of ["cellTitle","cellText","cellLimit","cellSource","cellOrigin","cellRevision","cellStatusDetail"])$(k).textContent="";
  if(!Object.prototype.hasOwnProperty.call(pilotNodes,id)){$('cellStatus').textContent="Карточка не прочитана.";return}
  $('cellStatus').textContent="Чтение публичной карточки…";
  try{
