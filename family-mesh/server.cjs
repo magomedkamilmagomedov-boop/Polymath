@@ -44,13 +44,14 @@ function demo(){
 const page=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAMILY-MESH</title><style>body{background:#101622;color:#edf2fa;font:17px system-ui;margin:0;padding:24px;line-height:1.55}main{max-width:480px;margin:auto}h1{font-size:30px;line-height:1.1}small{color:#aab8ca}section{border:1px solid #35415a;border-radius:20px;padding:20px;margin-top:18px}li{margin:8px 0;color:#9be2ca}a{color:#a7d7ff}strong{color:#fff}</style><main><small>POLYMAT · FAMILY-MESH</small><h1>Семейная связь</h1><section><strong>Экспериментальный шлюз</strong><p>Синтетическое испытание Альфа ↔ Бета. Это не подключение реальных моделей. Личные сообщения не принимаются. Постоянное хранение не подключено.</p><p><a href="/demo">Запустить проверку связи</a></p><p><a href="/health">Состояние сервера</a></p></section></main></html>`;
 const mesh=createMesh(process.env.ALPHA_TOKEN,process.env.BETA_TOKEN);
 const roomModule=require('./room.cjs'), room=roomModule.createHandler(process.env.ROOM_INVITE_SHA256);
+const mcp=require('./mcp.cjs').createHandler(room,process.env);
 function server(){return http.createServer({requestTimeout:10000,headersTimeout:8000,maxHeaderSize:8192},async(req,res)=>{
  const send=(status,value,html=false)=>{res.writeHead(status,{'Content-Type':html?'text/html; charset=utf-8':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'});res.end(html?value:JSON.stringify(value));};
  try{
  const path=new URL(req.url,'http://localhost').pathname;
- if(await room.handle(req,res,path))return;
+ if(await mcp.handle(req,res,path)||await room.handle(req,res,path))return;
  if(req.method==='GET'&&path==='/')return send(200,page.replace('<p><a href="/demo">','<p><a href="/room">Войти в общую тестовую комнату</a></p><p><a href="/demo">'),true);
- if(req.method==='GET'&&path==='/health')return send(200,{service:'FAMILY-MESH',version:'render-pilot-0.1',mode:'synthetic-only',authenticatedRelayReady:mesh.ready,inviteRoomReady:room.ready,persistence:false});
+ if(req.method==='GET'&&path==='/health')return send(200,{service:'FAMILY-MESH',version:'render-pilot-0.1',mode:'synthetic-only',authenticatedRelayReady:mesh.ready,inviteRoomReady:room.ready,mcpPilotReady:mcp.ready,persistence:false});
  if(req.method==='GET'&&path==='/demo')return send(200,{mode:'isolated simulated actors',passed:demo(),actualAIConnected:false});
  if(!['/messages','/ack'].includes(path))return send(404,{error:'not found'});
  let body=null;
@@ -62,4 +63,6 @@ function server(){return http.createServer({requestTimeout:10000,headersTimeout:
  }catch{return send(503,{error:'unavailable'});}
 });}
 if(process.argv.includes('--selftest'))console.log(JSON.stringify({passed:demo().length+roomModule.selftest(),relayChecks:12,roomChecks:14}));
-else server().listen(Number(process.env.PORT)||10000,'0.0.0.0');
+else if(require.main===module)server().listen(Number(process.env.PORT)||10000,'0.0.0.0');
+module.exports={server};
+
