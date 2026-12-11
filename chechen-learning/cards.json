@@ -1,0 +1,342 @@
+[
+  {
+    "id": "CHE-LEX-001",
+    "word": "Ӏилма",
+    "meaning": "Наука",
+    "example": "юкъараллин Ӏилманаш",
+    "example_ru": "общественные науки",
+    "topic": "Познание",
+    "links": [
+      "дешар",
+      "хьекъал",
+      "кхетам"
+    ],
+    "note": "Множественное число: Ӏилманаш.",
+    "source": "Мациев, с. 546",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-002",
+    "word": "дош",
+    "meaning": "Слово",
+    "example": "дош ала",
+    "example_ru": "высказаться; произнести речь",
+    "topic": "Познание",
+    "links": [
+      "мотт",
+      "дешар",
+      "Ӏилма"
+    ],
+    "note": "Множественное число: дешнаш.",
+    "source": "Мациев, с. 153",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-003",
+    "word": "мотт",
+    "meaning": "Язык, речь",
+    "example": "ненан мотт",
+    "example_ru": "родной язык",
+    "topic": "Познание",
+    "links": [
+      "дош",
+      "дешар",
+      "нана"
+    ],
+    "note": "В этом контексте — речь, а не анатомический орган. Мн. меттанаш.",
+    "source": "Мациев, с. 295",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-004",
+    "word": "дешар",
+    "meaning": "Учение, учёба",
+    "example": "дешар",
+    "example_ru": "чтение (другое значение)",
+    "topic": "Познание",
+    "links": [
+      "Ӏилма",
+      "дош",
+      "хьекъал"
+    ],
+    "note": "В словаре отмечен как масдар; также означает чтение.",
+    "source": "Мациев, с. 140",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-005",
+    "word": "хьекъал",
+    "meaning": "Ум, рассудок",
+    "example": "хьекъалах тила",
+    "example_ru": "потерять рассудок",
+    "topic": "Познание",
+    "links": [
+      "Ӏилма",
+      "кхетам",
+      "собар"
+    ],
+    "note": "Множественное число: хьекъалш.",
+    "source": "Мациев, с. 454",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-006",
+    "word": "кхетам",
+    "meaning": "Сознание",
+    "example": "кхетам чуьра дала",
+    "example_ru": "потерять сознание",
+    "topic": "Познание",
+    "links": [
+      "хьекъал",
+      "Ӏилма",
+      "собар"
+    ],
+    "note": "Другие значения: способность, память, самообладание.",
+    "source": "Мациев, с. 231",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-007",
+    "word": "собар",
+    "meaning": "Терпение",
+    "example": "собар дан",
+    "example_ru": "терпеть; подождать",
+    "topic": "Ценности",
+    "links": [
+      "кхетам",
+      "безам",
+      "сий"
+    ],
+    "note": "Также хладнокровие, сдержанность. Мн. собарш.",
+    "source": "Мациев, с. 365",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-008",
+    "word": "безам",
+    "meaning": "Любовь",
+    "example": "безам баха",
+    "example_ru": "полюбить; увлечься кем-либо",
+    "topic": "Ценности",
+    "links": [
+      "доттагӀалла",
+      "собар",
+      "ирс"
+    ],
+    "note": "Также симпатия, влечение. Мн. безамаш.",
+    "source": "Мациев, с. 54",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-009",
+    "word": "доттагӀалла",
+    "meaning": "Дружба",
+    "example": "шира доттагӀалла",
+    "example_ru": "старая дружба",
+    "topic": "Ценности",
+    "links": [
+      "безам",
+      "сий",
+      "ирс"
+    ],
+    "note": "В словаре также: халкъийн доттагӀалла — дружба народов.",
+    "source": "Мациев, с. 151",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-010",
+    "word": "сий",
+    "meaning": "Честь, уважение",
+    "example": "сий дан",
+    "example_ru": "чтить, уважать",
+    "topic": "Ценности",
+    "links": [
+      "собар",
+      "безам",
+      "ирс"
+    ],
+    "note": "Также почёт, слава.",
+    "source": "Мациев, с. 362",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-011",
+    "word": "ирс",
+    "meaning": "Счастье",
+    "example": "ирс лаха",
+    "example_ru": "искать счастья",
+    "topic": "Ценности",
+    "links": [
+      "сий",
+      "безам",
+      "доттагӀалла"
+    ],
+    "note": "ирс хила — посчастливиться.",
+    "source": "Мациев, с. 190",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-012",
+    "word": "хи",
+    "meaning": "Вода",
+    "example": "молу хи",
+    "example_ru": "питьевая вода",
+    "topic": "Природа",
+    "links": [
+      "догӀа",
+      "ло",
+      "мела"
+    ],
+    "note": "Также река. Мн. хиш.",
+    "source": "Мациев, с. 438",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-013",
+    "word": "догӀа",
+    "meaning": "Дождь",
+    "example": "догӀа догӀу",
+    "example_ru": "идёт дождь",
+    "topic": "Природа",
+    "links": [
+      "хи",
+      "ло",
+      "мела"
+    ],
+    "note": "Омонимы: замок; глагол вставить, посадить, водрузить.",
+    "source": "Мациев, с. 148",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-014",
+    "word": "ло",
+    "meaning": "Снег",
+    "example": "ло догӀу",
+    "example_ru": "идёт снег",
+    "topic": "Природа",
+    "links": [
+      "догӀа",
+      "хи",
+      "мела"
+    ],
+    "note": "Здесь существительное; мн. лош.",
+    "source": "Мациев, с. 270",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-015",
+    "word": "мела",
+    "meaning": "Тёплый",
+    "example": "мела хи",
+    "example_ru": "тёплая вода",
+    "topic": "Природа",
+    "links": [
+      "хи",
+      "догӀа",
+      "ло"
+    ],
+    "note": "Также слабый; омоним — воздаяние за добрые дела.",
+    "source": "Мациев, с. 285, 286",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-016",
+    "word": "нана",
+    "meaning": "Мать",
+    "example": "ненан нана",
+    "example_ru": "бабушка по матери",
+    "topic": "Семья",
+    "links": [
+      "да",
+      "ваша",
+      "йиша"
+    ],
+    "note": "Родительный падеж: ненан. Мн. наной.",
+    "source": "Мациев, с. 301",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-017",
+    "word": "да",
+    "meaning": "Отец",
+    "example": "ден цӀа",
+    "example_ru": "отчий дом",
+    "topic": "Семья",
+    "links": [
+      "нана",
+      "бер",
+      "ваша"
+    ],
+    "note": "Родительный падеж: ден. Мн. дай.",
+    "source": "Мациев, с. 118",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-018",
+    "word": "бер",
+    "meaning": "Ребёнок",
+    "example": "декха бер",
+    "example_ru": "грудной ребёнок",
+    "topic": "Семья",
+    "links": [
+      "нана",
+      "да",
+      "йиша"
+    ],
+    "note": "Множественное число: бераш.",
+    "source": "Мациев, с. 57",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-019",
+    "word": "ваша",
+    "meaning": "Брат",
+    "example": "вешин кӀант",
+    "example_ru": "племянник (сын брата)",
+    "topic": "Семья",
+    "links": [
+      "йиша",
+      "нана",
+      "да"
+    ],
+    "note": "Родительный падеж: вешин. Мн. вежарий.",
+    "source": "Мациев, с. 84",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  },
+  {
+    "id": "CHE-LEX-020",
+    "word": "йиша",
+    "meaning": "Сестра",
+    "example": "йишин йоӀ",
+    "example_ru": "племянница (дочь сестры)",
+    "topic": "Семья",
+    "links": [
+      "ваша",
+      "нана",
+      "бер"
+    ],
+    "note": "Родительный падеж: йишин. Мн. йижарий.",
+    "source": "Мациев, с. 195",
+    "status": "SOURCE_GROUNDED_DRAFT",
+    "expert_verified": false
+  }
+]
