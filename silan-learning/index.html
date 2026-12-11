@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#edf2e8">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Аль-Фатиха: пять учебных карточек SILAN без регистрации.">
-<link rel="canonical" href="https://magomedkamilmagomedov-boop.github.io/Polymath/silan-learning/"><title>Аль-Фатиха · Учебный модуль SILAN</title><link rel="stylesheet" href="study.css?v=3.7"><script src="study.js?v=3.7" defer></script><style>
+<link rel="canonical" href="https://magomedkamilmagomedov-boop.github.io/Polymath/silan-learning/"><title>Аль-Фатиха · Учебный модуль SILAN</title><link rel="stylesheet" href="study.css?v=3.8"><script src="study.js?v=3.8" defer></script><style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Kufi+Arabic&family=Noto+Naskh+Arabic&family=Noto+Sans+Arabic&display=swap');
 main{align-content:start;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px}article{display:flex;flex-direction:column;justify-content:center;gap:6px}header{flex-wrap:nowrap}header button,#back{border-radius:50%;padding:0;width:44px;height:44px;display:inline-grid;place-items:center}#counter{flex:1;text-align:center}#word{font-family:var(--arabic,"Noto Naskh Arabic"),"Geeza Pro",sans-serif;font-size:calc(clamp(3.2rem,14vw,6.6rem)*var(--scale,1));white-space:normal}#letters button,.ayah{font-family:var(--arabic,"Noto Naskh Arabic"),"Geeza Pro",sans-serif}#letters button{flex:1;max-width:100px;border-radius:16px}#fontpanel{padding:10px;border:1px solid var(--line);border-radius:16px;display:grid;gap:8px}#fontpanel select,#fontpanel input{font:inherit;max-width:100%;accent-color:var(--accent)}#fontpanel select{background:var(--card);color:var(--fg);padding:8px;border:1px solid var(--line);border-radius:10px}#fontpanel label{display:flex;align-items:center;justify-content:space-between;gap:8px}#translit{font-size:.95em;color:var(--muted);margin:0 auto 8px}#media:empty{display:none}nav button{flex:1}footer{gap:6px}#modes{width:100%}#modes button{flex:1}#mic{border-radius:50%;width:48px;height:48px;padding:0}#detail details{margin:8px 0}#detail summary{cursor:pointer}#heading{font-size:1.15em}#wordArea{min-width:0}#fontstatus{font-size:.8em;color:var(--muted)}@media(max-height:820px){[data-tv=true] #word{font-size:calc(clamp(3.2rem,10vh,5rem)*var(--scale,1))}} 
 
@@ -18,7 +18,7 @@ header{grid-row:1}#fontpanel,#zoompanel{position:static;inset:auto;grid-row:2;ma
 [data-tv=true] main#app{width:min(96vw,1280px);padding:12px 24px;gap:6px}[data-tv=true] header button,[data-tv=true] #back{width:48px;height:48px;min-height:44px}[data-tv=true] nav button,[data-tv=true] footer button{min-height:44px;padding:4px 12px}[data-tv=true] footer{gap:4px}[data-tv=true] #zoompanel{max-height:26vh}[data-tv=true] #zoompanel .zoomrow{justify-content:center}[data-tv=true] #zoomrange{max-width:65%}
 @media(max-height:500px){main#app{gap:3px}#zoompanel,#fontpanel{max-height:24vh}footer{gap:2px}}
 
-/* v3.7: compact zoom and responsive reflow */
+/* v3.8: compact zoom and responsive reflow */
 #zoompanel{grid-template-columns:1fr auto;gap:4px 8px;padding:6px 8px;max-height:none}
 #zoompanel label{grid-column:1/-1;font-size:.8rem}
 #zoompanel .zoomrow{min-width:0;gap:6px}
@@ -34,7 +34,7 @@ article .meaning{margin-block:.35em}
 article #actions{padding-bottom:8px}
 article{scroll-padding-bottom:12px}
 @media(max-height:700px){article #word{line-height:1.2}article #letters button{min-height:40px}}
-/* v3.7: single-row controls, content reflow, no clipped actions */
+/* v3.8: single-row controls, content reflow, no clipped actions */
 #zoompanel:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;padding:4px 8px}
 #zoompanel label{grid-column:1;display:block;font-size:.8rem}#zoompanel label output{display:block;font-weight:bold}
 #zoompanel .zoomrow{grid-column:2;display:flex;gap:4px}#zoomreset{grid-column:3;min-width:0;padding:4px}
@@ -49,8 +49,17 @@ article #ref,article #heading{margin:0}
 article #explain p{margin:.25em 0}
 article #response:empty{display:none}
 article #word{font-size:min(calc(var(--word-base,64px)*var(--scale,1)*var(--lessonzoom,1)),28cqw)}
+/* v3.8: preserve Arabic ink bounds and keep lesson actions accessible */
+article #word{line-height:1.85;padding:.12em 0;display:block;margin:0 auto}
+article #heading{margin-bottom:8px}
+article #wordArea{display:block;min-height:0}
+article #actions{position:sticky;bottom:0;background:var(--card);z-index:2;padding:6px 0}
+article #actions:empty{display:none}
+article{scroll-padding-bottom:72px}
+article #explain{min-width:0}
+article #letters button{line-height:1.5}
 </style></head>
-<body><main id="app" data-version="3.7">
+<body><main id="app" data-version="3.8">
 <header><a id="back" href="https://silan-cinema-core.gratefulsole10.chatgpt.site/" aria-label="К SILAN">⌂</a><span id="counter">Аль-Фатиха</span><button type="button" id="fonttoggle" aria-label="Настройки шрифта" aria-expanded="false">Aa</button><button type="button" id="zoomtoggle" aria-label="Масштаб урока" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button><button type="button" id="theme" aria-label="Сменить тему">Ночь</button></header><section id="fontpanel" hidden><label>Шрифт <select id="fontchoice"><option value="Noto Naskh Arabic">Насх</option><option value="Noto Sans Arabic">Современный</option><option value="Amiri">Амири</option><option value="Noto Kufi Arabic">Куфи</option></select></label><label>Размер <input id="fontsize" type="range" min="80" max="140" step="5" value="100"><output id="sizeout">100%</output></label><label>Огласовки <input id="marks" type="checkbox" checked></label><span id="fontstatus" role="status"></span></section>
 <section id="zoompanel" hidden><label for="zoomrange">Зум <output id="zoomout">100%</output></label><div class="zoomrow"><button id="zoomminus" aria-label="Уменьшить">−</button><input id="zoomrange" type="range" min="80" max="150" step="5" value="100"><button id="zoomplus" aria-label="Увеличить">+</button></div><button id="zoomreset">100%</button></section><article aria-labelledby="heading">
  <div class="eyebrow" id="ref">Коран · 1:1</div>
@@ -98,7 +107,7 @@ document.addEventListener('keydown',e=>{
  if(best)best.el.focus();else if(!horizontal&&scope===document)document.querySelector('article').scrollBy(0,sign*100);
 },true);
 if(tvMode)zt.addEventListener('click',()=>{if(!zp.hidden)$('zoomplus').focus()});
-window.addEventListener('pageshow',()=>{zoom();fetch(location.pathname+'?release-check=3.7',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/data-version="([^"]+)"/);if(m&&m[1]!=='3.7'&&sessionStorage.getItem('silan.release')!==m[1]){sessionStorage.setItem('silan.release',m[1]);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href)}}).catch(()=>{})});
+window.addEventListener('pageshow',()=>{zoom();fetch(location.pathname+'?release-check=3.8',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/data-version="([^"]+)"/);if(m&&m[1]!=='3.8'&&sessionStorage.getItem('silan.release')!==m[1]){sessionStorage.setItem('silan.release',m[1]);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href)}}).catch(()=>{})});
 const translits=['bismi','allāhi','ar-raḥmāni','ar-raḥīmi','al-ḥamdu'];
 function display(){const w=$('word');for(const s of w.querySelectorAll('.glyph')){if(!s.dataset.original)s.dataset.original=s.textContent;const t=marks.checked?s.dataset.original:s.dataset.original.replace(/\p{M}/gu,'');if(s.textContent!==t)s.textContent=t}const n=Number($('counter').textContent.split('/')[0])-1;$('translit').textContent=translits[n]||''}
 choice.onchange=font;size.oninput=scale;marks.onchange=()=>{save('marks',marks.checked);display()};$('fonttoggle').onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){zp.hidden=true;zt.setAttribute('aria-expanded','false')}$('fonttoggle').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)choice.focus()};
