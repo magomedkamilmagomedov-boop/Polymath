@@ -1,0 +1,38 @@
+@font-face{font-family:"Noto Naskh Arabic";src:url(noto-naskh-arabic.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+:root{color-scheme:light;--bg:#edf2e8;--card:#fafdF7;--fg:#1a3b2e;--muted:#426052;--line:#b8cbbb;--accent:#18583d;--on:#fff;--focus:#315ccc;--tint:#dcebdd}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101e18;--card:#192d24;--fg:#edf6eb;--muted:#bbd1c3;--line:#557363;--accent:#ace7bd;--on:#10271b;--focus:#ffdc8d;--tint:#254537}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:clamp(16px,1.7vw,21px)/1.44 system-ui,sans-serif}
+main{width:min(100%,760px);margin:auto;min-height:100vh;min-height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;align-content:center;gap:12px}
+header,nav,footer,.foot-actions,#modes,#actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}#counter{font-weight:650} footer{flex-direction:column;gap:4px}p{margin:.35em 0;max-width:67ch}a{color:inherit;text-underline-offset:.2em}
+button,#back{font:inherit;color:inherit;min-height:44px;min-width:44px;padding:.4em .78em;border:1px solid var(--line);border-radius:.7rem;background:var(--card);cursor:pointer;touch-action:manipulation}
+button:hover,a:hover{border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#back{display:inline-flex;align-items:center;text-decoration:none}
+article,#drawer{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:clamp(12px,3vw,26px);text-align:center;min-width:0}
+.eyebrow,#counter,#media,#response,.note{color:var(--muted);font-size:.875em}
+h1,h2{margin:.1em 0 .22em;line-height:1.22}h1{font-size:clamp(1.45rem,3vw,2.1rem)}h2{font-size:1.17em}
+#word{display:block;border:0;width:100%;padding:0;background:transparent;font:clamp(3.2rem,14vw,6.6rem)/1.55 "Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;white-space:nowrap;letter-spacing:normal;color:var(--fg)}
+.glyph{color:var(--glyph)}:root[data-theme=light] .glyph{color:color-mix(in srgb,var(--glyph) 74%,#0b2218)}:root[data-theme=dark] .glyph{color:color-mix(in srgb,var(--glyph) 77%,#fff)}
+#letters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#letters button{font-family:"Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;font-size:1.4em;padding:.1em .45em}
+.meaning{font-weight:750;font-size:1.36em}#bodyText,#detail,#answers{margin-inline:auto}
+#answers{max-width:32rem;display:grid;gap:6px;margin-block:8px}
+#response:not(:empty),#actions:not(:empty){margin-top:8px}#media{min-height:1.3em;text-align:center;margin:0}
+#detail:not(:empty){margin-top:8px;text-align:start}#detail p{margin-block:8px}
+#drawer{display:flex;max-height:40vh;overflow:auto;gap:6px;flex-wrap:wrap;justify-content:center}
+.ayah{display:block;font:clamp(1.7rem,5vw,3rem)/1.8 "Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;unicode-bidi:isolate}
+[data-tv=true] main{width:min(92vw,1050px);font-size:clamp(20px,2.5vw,31px);padding:24px;gap:14px}
+[data-tv=true] button,[data-tv=true] #back{min-height:55px}
+[data-tv=true] #word{font-size:clamp(4rem,9vw,8rem)}
+@media(max-height:650px){main{align-content:start;gap:7px}article{padding:10px}#word{line-height:1.32;font-size:clamp(2.7rem,12vh,4.6rem)}}
+/* Keep the primary lesson, transport and mode controls in 720p TV view. */
+@media(max-height:820px){
+ [data-tv=true] main{font-size:clamp(18px,2.7vh,25px);padding:10px 24px;gap:8px;align-content:start}
+ [data-tv=true] article{padding:10px 18px}
+ [data-tv=true] h1{font-size:clamp(1.35rem,3.8vh,1.9rem)}
+ [data-tv=true] #word{font-size:clamp(3.2rem,10vh,5rem);line-height:1.28}
+ [data-tv=true] button,[data-tv=true] #back{min-height:44px;padding:.28em .65em}
+}
