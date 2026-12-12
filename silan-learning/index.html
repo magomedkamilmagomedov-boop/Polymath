@@ -70,7 +70,7 @@ article{overflow-y:auto;scroll-padding-bottom:12px}
 article #actions button{min-height:44px}
 main#app,[data-tv=true] main#app{height:var(--visible-height,100dvh)}
 </style></head>
-<body><main id="app" data-version="3.9">
+<body><main id="app" data-version="4.8">
 <header><a id="back" href="https://silan-cinema-core.gratefulsole10.chatgpt.site/" aria-label="К SILAN">⌂</a><span id="counter">Аль-Фатиха</span><button type="button" id="fonttoggle" aria-label="Настройки шрифта" aria-expanded="false">Aa</button><button type="button" id="zoomtoggle" aria-label="Масштаб урока" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button><button type="button" id="theme" aria-label="Сменить тему">Ночь</button></header><section id="fontpanel" hidden><label>Шрифт <select id="fontchoice"><option value="Noto Naskh Arabic">Насх</option><option value="Noto Sans Arabic">Современный</option><option value="Amiri">Амири</option><option value="Noto Kufi Arabic">Куфи</option></select></label><label>Размер <input id="fontsize" type="range" min="80" max="140" step="5" value="100"><output id="sizeout">100%</output></label><label>Огласовки <input id="marks" type="checkbox" checked></label><span id="fontstatus" role="status"></span></section>
 <section id="zoompanel" hidden><label for="zoomrange">Зум <output id="zoomout">100%</output></label><div class="zoomrow"><button id="zoomminus" aria-label="Уменьшить">−</button><input id="zoomrange" type="range" min="80" max="150" step="5" value="100"><button id="zoomplus" aria-label="Увеличить">+</button></div><button id="zoomreset">100%</button></section><article aria-labelledby="heading">
  <div class="eyebrow" id="ref">Коран · 1:1</div>
@@ -118,7 +118,7 @@ document.addEventListener('keydown',e=>{
  if(best)best.el.focus();else if(!horizontal&&scope===document)document.querySelector('article').scrollBy(0,sign*100);
 },true);
 if(tvMode)zt.addEventListener('click',()=>{if(!zp.hidden)$('zoomplus').focus()});
-window.addEventListener('pageshow',()=>{zoom();fetch(location.pathname+'?release-check=3.9',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/data-version="([^"]+)"/);if(m&&m[1]!=='3.9'&&sessionStorage.getItem('silan.release')!==m[1]){sessionStorage.setItem('silan.release',m[1]);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href)}}).catch(()=>{})});
+window.addEventListener('pageshow',()=>{zoom();fetch(location.pathname+'?release-check=4.8',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/data-version="([^"]+)"/);if(m&&m[1]!=='4.8'&&sessionStorage.getItem('silan.release')!==m[1]){sessionStorage.setItem('silan.release',m[1]);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href)}}).catch(()=>{})});
 const translits=['bismi','allāhi','ar-raḥmāni','ar-raḥīmi','al-ḥamdu'];
 function display(){const w=$('word');for(const s of w.querySelectorAll('.glyph')){if(!s.dataset.original)s.dataset.original=s.textContent;const t=marks.checked?s.dataset.original:s.dataset.original.replace(/\p{M}/gu,'');if(s.textContent!==t)s.textContent=t}const n=Number($('counter').textContent.split('/')[0])-1;$('translit').textContent=translits[n]||''}
 choice.onchange=font;size.oninput=scale;marks.onchange=()=>{save('marks',marks.checked);display()};$('fonttoggle').onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){zp.hidden=true;zt.setAttribute('aria-expanded','false')}$('fonttoggle').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)choice.focus()};
@@ -151,5 +151,41 @@ $('w47').onclick=()=>say('يَوْمِ');panels.forEach((p,n)=>button($('dock47'
 old.hidden=true;const bar=document.createElement('div');bar.style.cssText='display:flex;justify-content:center;gap:8px';old.after(bar);button(bar,'⌂',()=>show(-1));button(bar,'▦',()=>{$('dock47').hidden=!$('dock47').hidden;if(!$('dock47').hidden)$('dock47').querySelector('button').focus()});button(bar,'К урокам',()=>{const u=new URL(location.href);u.searchParams.delete('lex');location.href=u.href});show(-1);
 $('mic').addEventListener('click',e=>{e.stopImmediatePropagation();const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$('media').textContent='Распознавание недоступно';return}try{speechSynthesis.cancel();const rec=new R();rec.lang='ar-SA';rec.onresult=e=>$('media').textContent='Распознано: '+e.results[0][0].transcript;rec.onerror=e=>$('media').textContent=e.error;rec.start()}catch{}},true);
 for(const id of ['prev','next','list'])$(id).hidden=true;
+});
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+if(new URLSearchParams(location.search).get('lex')!=='012')return;
+const card=document.getElementById('lex012v47');if(!card)return;
+const a=card.parentElement,app=document.getElementById('app'),counter=document.getElementById('counter');
+app.classList.add('preview48');
+const style=document.createElement('style');style.textContent=`
+.preview48 article{display:flex!important;flex-direction:column;overflow:hidden!important;padding:8px;min-height:0}
+.preview48 article>*:not(#lex012v47){display:none!important}
+.preview48 #lex012v47{flex:1;min-height:0;height:auto!important;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;gap:4px}
+.preview48 #scroll48{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.preview48 #field47{overflow:visible!important}
+.preview48 #w47{font-family:var(--arabic,"Noto Naskh Arabic"),serif;font-size:calc(clamp(38px,9vw,62px)*var(--lessonzoom,1))!important;line-height:1.35!important;padding:0!important}
+.preview48 #scroll48 button:not(#w47){font-family:var(--arabic,"Noto Naskh Arabic"),sans-serif;font-size:1.1em;min-height:36px;padding:4px 8px;margin:2px}
+.preview48 #quiz47{font-size:.85rem;padding:4px 0}
+.preview48 #answers47 button{font-size:.85rem;min-height:40px;padding:4px 10px}
+.preview48 #dock47{bottom:0;max-height:100%;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+.preview48 #dock47 button{font-size:12px!important;min-height:40px;overflow-wrap:normal!important;word-break:normal;padding:4px}
+.preview48 nav{display:none!important}
+.preview48 footer{display:block!important;grid-row:6}
+.preview48 #bar48{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.preview48 #bar48 button{min-width:40px;min-height:44px;padding:4px;font-size:18px;flex:1}
+.preview48 #media{font-size:.75rem;max-height:2em}
+.preview48 #zoompanel{position:absolute!important;inset:56px 8px auto!important;z-index:20;background:var(--card)}
+.preview48 #fontpanel{position:absolute!important;inset:56px 8px auto!important;z-index:20;background:var(--card)}
+.preview48 #counter{font-size:.85rem}
+`;document.head.append(style);
+const sc=document.createElement('div');sc.id='scroll48';const head=card.firstElementChild,field=document.getElementById('field47');card.prepend(sc);sc.append(head,field);
+const old=document.getElementById('modes'),bar=old.nextElementSibling;bar.id='bar48';
+const mic=document.getElementById('mic'),full=document.getElementById('full');bar.append(mic,full);
+const bs=bar.querySelectorAll('button');bs[0].setAttribute('aria-label','Основная карточка');bs[1].setAttribute('aria-label','Разделы');bs[2].textContent='☰';bs[2].setAttribute('aria-label','К урокам');
+const save=document.createElement('button');save.type='button';save.textContent='✓';save.setAttribute('aria-label','Сохранить ответ на устройстве');save.onclick=()=>{try{localStorage.setItem('silan.lex012.answer',document.getElementById('result47').textContent);document.getElementById('media').textContent='Ответ сохранён на устройстве'}catch{}};bar.insertBefore(save,full);
+const fix=()=>{if(counter.textContent!=='LEX-012 · Аль-Фатиха')counter.textContent='LEX-012 · Аль-Фатиха';a.scrollTop=0};new MutationObserver(fix).observe(counter,{childList:true});fix();
+const dock=document.getElementById('dock47');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dock.hidden){e.stopImmediatePropagation();e.preventDefault();dock.hidden=true;bs[1].focus()}},true);
+document.getElementById('zoomtoggle').addEventListener('click',()=>{sc.scrollTop=0});
 });
 </script></body></html>
