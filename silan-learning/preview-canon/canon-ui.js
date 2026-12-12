@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),sections=['Фонетика','Морфология','Этимология','Семантика','Контексты','Тафсир','Наука','Закрепление'];let verses=[],i=0,page=-1,utterance,rec,answers={};const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('silan.canon.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('silan.canon.'+k,JSON.stringify(v))}catch{}};
-function say(t){try{speechSynthesis.cancel();speechSynthesis.resume();utterance=new SpeechSynthesisUtterance(t);utterance.lang='ar-SA';utterance.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)utterance.voice=v;utterance.onerror=()=>status('Звук недоступен');speechSynthesis.speak(utterance)}catch{status('Звук недоступен')}}
+function say(t){status('Проверенная аудиозапись пока отсутствует. Синтетическое произношение отключено.');}
 function status(t){$('status').textContent=t}
 function node(tag,t,cls){const e=document.createElement(tag);e.textContent=t||'';if(cls)e.className=cls;return e}
 function btn(p,t,f,ar=false){const b=node('button',t);b.type='button';b.onclick=f;if(ar){b.lang='ar';b.dir='rtl'}p.append(b);return b}
