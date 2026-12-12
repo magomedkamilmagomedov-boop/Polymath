@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "approvedByOwner": true,
+  "riwaya": "Hafs an Asim",
+  "defaultMode": "study",
+  "modes": [
+    {
+      "id": "study",
+      "label": "Изучение",
+      "reader": "Al-Husary",
+      "style": "Muallim",
+      "preferredTempo": "Tahqiq"
+    },
+    {
+      "id": "retain",
+      "label": "Закрепление",
+      "reader": "Al-Minshawi",
+      "style": "Murattal",
+      "preferredTempo": "Tadwir"
+    },
+    {
+      "id": "expression",
+      "label": "Выразительность",
+      "reader": "Abdul Basit",
+      "style": "Mujawwad",
+      "preferredTempo": "Tahqiq"
+    },
+    {
+      "id": "fluency",
+      "label": "Беглость",
+      "reader": null,
+      "style": "Murattal",
+      "preferredTempo": "Hadr"
+    }
+  ],
+  "policy": {
+    "verifiedRecordingsOnly": true,
+    "syntheticFallback": false,
+    "artificialSpeedChange": false,
+    "tempoRequiresRecordingVerification": true,
+    "approvedRecordings": [],
+    "preserveCardCanon": true
+  }
+}
