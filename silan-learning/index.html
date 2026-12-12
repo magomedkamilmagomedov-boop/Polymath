@@ -127,4 +127,29 @@ const detail=$('detail');const fold=()=>{if($('science').getAttribute('aria-pres
 const theme=()=>{$('theme').textContent=root.dataset.theme==='dark'?'☀':'☾'};new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});theme();
 for(const [id,glyph,label] of [['prev','‹','Назад'],['next','›','Дальше'],['list','▦','Карточки'],['full','⛶','На весь экран']]){$(id).textContent=glyph;$(id).setAttribute('aria-label',label)}$('mic').textContent='🎙';$('mic').setAttribute('aria-label','Микрофон');
 });
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+if(new URLSearchParams(location.search).get('lex')!=='012')return;
+const a=document.querySelector('article'), old=document.getElementById('modes');
+const panels=[
+['Фонетика','يَ|وْ|مِ','ya · w · mi. Сочетание aw произносится слитно.'],
+['Морфология','يَوْمُ|يَوْمَ|يَوْمِ|أَيَّام','Именительный · винительный · родительный · множественное число.'],
+['Этимология','يَوْم','Родственные семитские слова: иврит yom, арамейский yawmā.'],
+['Семантика','يَوْم|يَوْمُ الزِّينَةِ|يَوْمُ الْقِيَامَةِ|يَوْمُ الدِّينِ','День · праздник · воскресение · воздаяние.'],
+['Контексты','يَوْمًا أَوْ بَعْضَ يَوْمٍ|يَوْمُ الزِّينَةِ|مَالِكِ يَوْمِ الدِّينِ','18:19 · 20:59 · 1:4'],
+['Тафсир','مَالِكِ يَوْمِ الدِّينِ','День суда и воздаяния. Общее традиционное пояснение, не цитата тафсира.'],
+['Наука','','18:19 — день или его часть; 22:47 — тысяча лет; 70:4 — пятьдесят тысяч лет. Не доказательство теории относительности.'],
+['Закрепление','يَوْمِ','Прослушай и повтори слово.']];
+const card=document.createElement('section');card.id='lex012v47';card.innerHTML='<div style="text-align:center"><button id="w47" lang="ar" dir="rtl" style="border:0;background:none;font-size:clamp(48px,12vw,76px);line-height:1.55"><span style="color:#547DB4">يَ</span><span style="color:#D48465">وْ</span><span style="color:#9566C5">مِ</span></button><div>yawmi</div><h2>Дня</h2></div><div id="field47"></div><div id="quiz47">Множественное число означает: <div id="answers47"></div><div id="result47" style="min-height:1.4em"></div></div><div id="dock47" hidden></div>';
+const css=document.createElement('style');css.textContent='#lex012v47{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;text-align:center;gap:4px}#field47{overflow:auto;min-height:0}#field47 button{margin:3px;min-height:44px;font-size:1.35em}#dock47{position:absolute;bottom:0;left:0;right:0;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#dock47 button{font-size:.75em;padding:6px 2px;overflow-wrap:anywhere}#answers47{display:flex;justify-content:center;gap:5px}#lex012v47 h2{margin:0}';document.head.append(css);
+for(const el of a.children)el.hidden=true;a.append(card);
+const $=id=>document.getElementById(id);let utterance;
+function say(t){try{speechSynthesis.cancel();speechSynthesis.resume();utterance=new SpeechSynthesisUtterance(t);utterance.lang='ar-SA';utterance.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(v)utterance.voice=v;speechSynthesis.speak(utterance)}catch{}}
+function button(p,t,f){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;p.append(b);return b}
+function show(n){const f=$('field47');f.replaceChildren();if(n<0){const roots=document.createElement('div');f.append(roots);for(const [g,t,c] of [['م','مِيم','#9566C5'],['و','وَاو','#D48465'],['ي','يَاء','#547DB4']]){const b=button(roots,g,()=>say(t));b.style.color=c;b.style.borderRadius='50%'}button(f,'يَوْم',()=>say('يَوْم'));const d=document.createElement('div');d.textContent='↙     ↘';f.append(d);button(f,'أَيَّام · Дни',()=>say('أَيَّام'));button(f,'الْيَوْمَ · Сегодня',()=>say('الْيَوْمَ'));const v=document.createElement('div');f.append(v);button(v,'مَالِكِ يَوْمِ الدِّينِ',()=>say('مَالِكِ يَوْمِ الدِّينِ'));v.append(document.createElement('br'),'Властелин Дня воздаяния.')}else{const [title,words,note]=panels[n];const h=document.createElement('strong');h.textContent=title;f.append(h,document.createElement('br'));for(const w of words.split('|').filter(Boolean))button(f,w,()=>say(w==='وْ'?'وَاو':w));const p=document.createElement('p');p.textContent=note;f.append(p)}$('dock47').hidden=true;f.scrollTop=0}
+$('w47').onclick=()=>say('يَوْمِ');panels.forEach((p,n)=>button($('dock47'),p[0],()=>show(n)));for(const t of ['Годы','Дни','Ночи'])button($('answers47'),t,()=>{$('result47').textContent=t==='Дни'?'✓ Верно':'Попробуй ещё раз'});
+old.hidden=true;const bar=document.createElement('div');bar.style.cssText='display:flex;justify-content:center;gap:8px';old.after(bar);button(bar,'⌂',()=>show(-1));button(bar,'▦',()=>{$('dock47').hidden=!$('dock47').hidden;if(!$('dock47').hidden)$('dock47').querySelector('button').focus()});button(bar,'К урокам',()=>{const u=new URL(location.href);u.searchParams.delete('lex');location.href=u.href});show(-1);
+$('mic').addEventListener('click',e=>{e.stopImmediatePropagation();const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$('media').textContent='Распознавание недоступно';return}try{speechSynthesis.cancel();const rec=new R();rec.lang='ar-SA';rec.onresult=e=>$('media').textContent='Распознано: '+e.results[0][0].transcript;rec.onerror=e=>$('media').textContent=e.error;rec.start()}catch{}},true);
+for(const id of ['prev','next','list'])$(id).hidden=true;
+});
 </script></body></html>
