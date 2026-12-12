@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "policy": "Human recordings only; fail closed; no TTS",
+  "sources": [
+    {
+      "id": "husary-muallim",
+      "url": "https://quran.com/al-fatihah/reciters",
+      "type": "ayah",
+      "status": "candidate",
+      "reading": "Hafs an Asim pending recording-specific verification"
+    },
+    {
+      "id": "quran-foundation",
+      "url": "https://api-docs.quran.com/docs/tutorials/faq/",
+      "type": "word",
+      "status": "candidate",
+      "rights": "stream under developer terms; no rehosting"
+    },
+    {
+      "id": "lingua-libre",
+      "url": "https://commons.wikimedia.org/wiki/Category:Lingua_Libre",
+      "type": "letter-name",
+      "status": "candidate",
+      "rights": "verify per file"
+    }
+  ],
+  "approved": {}
+}
