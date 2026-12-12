@@ -1,0 +1,16 @@
+name: SILAN canon regression
+on:
+  push:
+    branches: ['review/silan-ui-canon-v1']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check silan-learning/canon-ui.js && node --test silan-learning/canon-data.test.cjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node silan-learning/canon-browser.test.cjs
