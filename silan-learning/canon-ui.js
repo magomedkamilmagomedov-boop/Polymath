@@ -4,20 +4,36 @@ const readingModes=['Изучение · Аль-Хусари','Закрепле�
 /* SILAN-AUDIO-INTEGRATION-001: existing gateway, no new audio service. */
 const audioGateway='https://silan-audio-gateway.onrender.com/manifest';
 async function loadApprovedAudio(){
-  for(const url of [audioGateway,'audio-manifest.json']){
+  const canAbort=typeof AbortController==='function';
+  const urls=canAbort?[audioGateway,'audio-manifest.json']:['audio-manifest.json'];
+  for(const url of urls){
+    const controller=canAbort?new AbortController():null;
+    const timer=controller?setTimeout(()=>controller.abort(),6000):null;
     try{
-      const response=await fetch(url,{signal:AbortSignal.timeout(6000),cache:'no-store'});
+      const response=await fetch(url,controller?{signal:controller.signal,cache:'no-store'}:{cache:'no-store'});
       if(!response.ok)throw Error('manifest');
       const manifest=await response.json();
       if(!manifest.approved||typeof manifest.approved!=='object'||Array.isArray(manifest.approved))throw Error('manifest schema');
       approvedAudio=Object.fromEntries(Object.entries(manifest.approved).filter(([,e])=>e&&e.status==='approved'&&e.human===true&&e.rightsVerified===true&&e.source&&e.reader&&typeof e.url==='string'&&e.url.startsWith('https://')));
       return;
-    }catch{}
+    }catch{}finally{if(timer!==null)clearTimeout(timer)}
   }
 }
 loadApprovedAudio();
-function stopAudio(){if(window.speechSynthesis)window.speechSynthesis.cancel();if(activeAudio){activeAudio.pause();activeAudio=null}}
-function synthetic(t){try{if(!window.speechSynthesis)throw Error();utterance=new SpeechSynthesisUtterance(t);utterance.lang='ar-SA';utterance.rate=.8;const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang.toLowerCase()==='ar-sa')||voices.find(v=>v.lang.toLowerCase().startsWith('ar'));if(v)utterance.voice=v;else if(voices.length)return status('Арабский голос не установлен');utterance.onstart=()=>status('Синтетическое учебное произношение — не таджвид');utterance.onerror=()=>status('Синтетический звук недоступен');speechSynthesis.resume();speechSynthesis.speak(utterance)}catch{status('Синтетический звук недоступен')}}
+function stopAudio(){utterance=undefined;if(window.speechSynthesis)window.speechSynthesis.cancel();if(activeAudio){activeAudio.pause();activeAudio=null}}
+function synthetic(t){
+  try{
+    if(!window.speechSynthesis)throw Error();
+    const voices=speechSynthesis.getVoices();
+    const v=voices.find(v=>v.lang.toLowerCase()==='ar-sa')||voices.find(v=>/^ar(?:-|$)/i.test(v.lang));
+    if(!v)return status(voices.length?'Арабский голос не установлен':'Список голосов ещё загружается. Нажмите повторно.');
+    const current=new SpeechSynthesisUtterance(t);current.lang=v.lang;current.voice=v;current.rate=.8;utterance=current;
+    current.onstart=()=>{if(utterance===current)status('Синтетическое учебное произношение — не таджвид')};
+    current.onerror=()=>{if(utterance===current){utterance=undefined;status('Синтетический звук недоступен')}};
+    current.onend=()=>{if(utterance===current)utterance=undefined};
+    speechSynthesis.resume();speechSynthesis.speak(current);
+  }catch{utterance=undefined;status('Синтетический звук недоступен')}
+}
 function say(t){stopAudio();const entry=approvedAudio[readingMode+':'+t];if(!entry||entry.status!=='approved'||entry.human!==true||!entry.rightsVerified||!entry.source||!entry.reader||!/^https:\/\//.test(entry.url))return synthetic(t);const a=new Audio(entry.url);activeAudio=a;a.onplaying=()=>{if(activeAudio===a)status(entry.reader+' · '+entry.source)};a.onerror=()=>{if(activeAudio===a)status('Ошибка воспроизведения записи')};const bounded=entry.startMs!==undefined||entry.endMs!==undefined;
 if(bounded&&(!Number.isFinite(entry.startMs)||!Number.isFinite(entry.endMs)||entry.startMs<0||entry.endMs<=entry.startMs)){stopAudio();return status('Некорректные границы записи')}
 const fail=()=>{if(activeAudio===a){stopAudio();status('Запись недоступна')}};
