@@ -45,7 +45,32 @@ function init(){
  const action=(parent,title,fn,primary=false)=>{const b=node('button',title);b.type='button';b.onclick=fn;if(primary)b.classList.add('primary');parent.append(b);return b;};
  const tip=(parent,label,content)=>{const p=node('p','');p.append(node('strong',label+' · '),content);parent.append(p);return p;};
  const getWord=l=>book[l.ref[0]]?.[l.ref[1]-1]?.split(' ')[l.ref[2]]||'';
- const stop=()=>{if(record){const r=record;record=null;try{r.abort()}catch{}$('mic').setAttribute('aria-pressed','false')}window.speechSynthesis?.cancel()};
+ const clipBase=new URL('silan-learning/',silanHome).href;
+ const nameOrder=Array.from('ابتثجحخدذرزسشصضطظعغفقكلمنهوي');
+ const media=new Audio();media.preload='none';
+ let audioKey=0;
+ const stopPlayback=()=>{audioKey++;media.onplaying=media.onended=media.onerror=null;media.pause();try{window.speechSynthesis?.cancel();}catch{}};
+ function recording(url,label){
+  stop();
+  if(navigator.audioSession)try{navigator.audioSession.type='playback';}catch{}
+  const token=audioKey;
+  function failed(){if(token===audioKey)setMedia('Запись не запустилась. Нажми ещё раз.');}
+  media.onplaying=()=>{if(token===audioKey)setMedia(label);};
+  media.onended=()=>{if(token===audioKey)setMedia(label+' · конец');};
+  media.onerror=failed;
+  try{if(media.getAttribute('src')===url&&!media.error){media.currentTime=0;}else media.src=url;setMedia('Загружаю запись…');media.play()?.catch(failed);}catch{failed();}
+ }
+ function recordedWord([s,a,w]){
+  const key=[s,a,w+1].map(n=>String(n).padStart(3,'0')).join('_');
+  recording(clipBase+'word-audio/'+key+'.mp3','Слово · запись QuranHive');
+ }
+ function recordedLetter(ch){
+  const n=nameOrder.indexOf(ch==='ٱ'?'ا':ch);if(n<0)return false;
+  const path=n<2?'letter-audio/'+['alif','ba'][n]+'.mp3':'compare/beta-letter-names/'+String(n+1).padStart(2,'0')+'.mp3';
+  recording(clipBase+path,n<2?'Название буквы · запись':'Название буквы · учебный синтез, не таджвид');return true;
+ }
+ window.SILANLessonClips={word:recordedWord,letter:recordedLetter,ayah:n=>{if(Number.isInteger(n)&&n>=1&&n<=7)recording('https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+n+'.mp3','Аят '+n+' · Мишари Рашид аль-Афаси');}};
+ const stop=()=>{if(record){const r=record;record=null;try{r.abort()}catch{}$('mic').setAttribute('aria-pressed','false')}stopPlayback()};
  function say(text){
   stop();
   try{
@@ -65,7 +90,7 @@ function init(){
   if(!R){setMedia('Распознавание здесь недоступно. Урок можно пройти без микрофона.');return;}
   if(!getWord(lessons[i]))return;
   try{
-   window.speechSynthesis?.cancel();if(navigator.audioSession)try{navigator.audioSession.type='play-and-record'}catch{}
+   stopPlayback();if(navigator.audioSession)try{navigator.audioSession.type='play-and-record'}catch{}
    const r=record=new R(),word=getWord(lessons[i]);r.lang='ar-SA';r.continuous=false;r.interimResults=false;
    setMedia('Подключаю микрофон…');
    r.onstart=()=>{if(record!==r)return;$('mic').setAttribute('aria-pressed','true');setMedia('Слушаю. Произнеси слово.');};
@@ -93,7 +118,7 @@ function init(){
   const d=$('detail');d.replaceChildren();
   if(mode==='links'){
    const [s,a]=l.ref;
-   tip(d,'Оригинал · '+s+':'+a,'');const ar=node('bdi',book[s]?.[a-1]||'');ar.className='ayah';ar.lang='ar';ar.dir='rtl';d.append(ar);
+   tip(d,'Оригинал · '+s+':'+a,'');const ar=node('bdi',book[s]?.[a-1]||'');ar.className='ayah';ar.lang='ar';ar.dir='rtl';d.append(ar);action(d,'Послушать аят',()=>window.SILANLessonClips.ayah(a));
    if(l.compare){const x=tip(d,'Сопоставление · 1:3','');const w=node('bdi',l.compare);w.lang='ar';w.dir='rtl';x.append(w);}
    const p=tip(d,'Связанный аят','');p.append(link(l.related.join(':'),'https://quran.com/'+l.related.join('/')));
    const ch=chapters[s];const o=tip(d,'Полный арабский текст','');o.append(link(ch.title+' · '+ch.verses+' аятов',asset(ch.file)));
@@ -116,8 +141,8 @@ function init(){
   set('heading',mode==='understand'?title:mode==='links'?'Связи':'Наука');
   for(const id of ['understand','links','science'])$(id).setAttribute('aria-pressed',String(mode===id));
   const word=$('word'),letters=$('letters');word.replaceChildren();letters.replaceChildren();
-  graphemes(w).forEach(g=>{const ch=[...g][0],color=colors[ch]||'currentColor',span=node('span',g);span.className='glyph';span.style.setProperty('--glyph',color);word.append(span);if(names[ch]){const b=action(letters,ch,()=>say(names[ch]));b.classList.add('glyph');b.style.setProperty('--glyph',color);b.setAttribute('aria-label','Озвучить название буквы '+ch);}});
-  word.onclick=()=>say(w);
+  graphemes(w).forEach(g=>{const ch=[...g][0],color=colors[ch]||'currentColor',span=node('span',g);span.className='glyph';span.style.setProperty('--glyph',color);word.append(span);if(names[ch]){const b=action(letters,ch,()=>{if(!recordedLetter(ch))say(names[ch]);});b.classList.add('glyph');b.style.setProperty('--glyph',color);b.setAttribute('aria-label','Озвучить название буквы '+ch);}});
+  word.onclick=()=>recordedWord(l.ref);
   const a=$('actions'),q=$('quiz'),e=$('explain'),opts=$('answers');a.replaceChildren();opts.replaceChildren();details(l);set('response','');
   $('prev').disabled=i===0;$('next').disabled=i===lessons.length-1;
   $('wordArea').hidden=mode!=='understand';q.hidden=mode!=='understand'||state!=='quiz';e.hidden=mode==='understand'&&state==='quiz';
